@@ -12,7 +12,7 @@
 3. **팩트체크 2회(완전 자동)**: 대본을 쓴 세션과 다른 Claude 세션이 출처와 대조해 고치고, 또 다른 세션이 처음부터 다시 검사해요. 기사에서 글자 그대로 찾지 못한 인용은 빼거나 취지로 바꿔요. 검사가 끝나지 않으면 그날은 올리지 않고 멈춰요. 결과는 실행 요약에 기록으로 남아요(사람 승인 없음).
 4. **`render.mjs`**: Google TTS(캐릭터별 Chirp 3 HD 한국어 목소리)로 음성을 만들고, 영상을 1분짜리 조각으로 나눠 **서버 여러 대에서 동시에** Remotion + Three.js 로 렌더한 뒤 이어 붙여요(8분 롱폼도 20~30분).
 5. **`run.mjs --prebuilt`**: 완성된 영상을 **비공개 업로드 + 공개 예약**하고, 롱폼은 썸네일도 올려요.
-6. `.github/workflows/show.yml`: write(대본+팩트체크 2회) → voice → render(조각마다 동시에) → finish. 한국 시각 22:17에 다음 날 아침 뉴스, 13:47에 그날 저녁 토크쇼를 만들어요.
+6. `.github/workflows/show.yml`: write(대본+팩트체크 2회) → voice → render(조각마다 동시에) → finish. 매시 23분에 돌고, 첫 단계(`tools/due.mjs`, 몇 초)가 할 일이 남았을 때만 본 작업을 시작해요. 밤 9시~낮 12시에는 아침 뉴스, 낮 1시~밤 9시에는 그날 토크쇼. 이미 끝낸 편은 건너뛰고, 대본이 저장소에 있으면 다시 쓰지 않고, 같은 회차는 3번까지만 시도해요(3번 다 실패하면 한 번 실패로 끝나 알림 메일이 와요). 결과는 `tools/save.sh` 로 커밋해요(사람이 main 을 고쳐 충돌해도 이번 실행이 바꾼 파일만 다시 얹고 history.json 은 항목별로 합쳐요).
 
 화면 엔진은 [blocky-shorts](https://github.com/Jojunhyeong/blocky-shorts) 를 바탕으로 이렇게 바꿨어요:
 - **화풍 `look: "studio"`**: 처음 프로토타입 스타일의 단순한 캐리커처 배우(`src/Puppet.tsx`, 기본), 매끈한 세트, 실내 반사광. cast 에 `"style": "detailed"` 를 주면 디테일 버전(`src/Caricature.tsx`), `"model"` 을 주면 Blender 모델(`src/GlbCaricature.tsx`)
@@ -30,7 +30,7 @@
 | `YT_CLIENT_ID` / `YT_CLIENT_SECRET` | OAuth 클라이언트(데스크톱 앱) |
 | `YT_REFRESH_TOKEN` | `node tools/yt-auth.mjs` 로 받은 토큰. **반드시 정치 채널 계정으로 로그인해서** 받으세요 |
 
-선택 Variables: `CLAUDE_MODEL`(기본 `opus`), `LONG_RES`(롱폼 세로 해상도, 기본 `720`. 렌더 시간이 남으면 `1080`).
+선택 Variables: `UPLOAD`(`on` 일 때만 YouTube 에 올려요. YouTube API 감사를 통과하기 전에는 올려도 비공개로 묶이니 비워 두면 렌더까지만 하고 영상은 실행의 Artifacts `videos-N` 에 2일 보관), `CLAUDE_MODEL`(기본 `opus`), `LONG_RES`(롱폼 세로 해상도, 기본 `720`. 렌더 시간이 남으면 `1080`).
 
 ### 2. 정시 실행 (권장)
 GitHub 예약 실행은 몇 시간씩 늦을 수 있어요(블록 쇼츠에서 19:00 예약이 03:35에 돈 적이 있어요). [cron-job.org](https://cron-job.org) 같은 외부 크론에서 아래 요청을 보내면 거의 정시에 시작돼요.
@@ -43,7 +43,7 @@ Accept: application/vnd.github+json
 {"ref":"main","inputs":{"program":"news"}}     ← 매일 22:00 (한국)
 {"ref":"main","inputs":{"program":"talk"}}     ← 매일 13:30 (한국)
 ```
-외부 크론을 쓰면 `show.yml` 의 `schedule` 두 줄은 지워도 돼요(같은 날 두 번 돌아도 이미 올린 편은 건너뛰어요).
+외부 크론을 써도 매시 예약은 그대로 둬도 돼요(같은 회차를 여러 번 돌아도 끝낸 편은 건너뛰어요).
 
 ## 손으로 할 일
 

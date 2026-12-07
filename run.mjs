@@ -120,6 +120,7 @@ for (const [k, it] of P.items.entries()) {
     }
     glitchCheck(mp4)
     m.seconds = tl.total
+    m.rendered = new Date().toISOString() // 렌더 끝(업로드 안 하는 모드에선 이걸로 '끝'을 친다)
     if (upload) {
       const v = await uploadVideo(mp4, {
         title: m.title ?? tl.title,
@@ -129,8 +130,18 @@ for (const [k, it] of P.items.entries()) {
         short: !long,
         publicNow,
       })
-      if (long) await setThumbnail(v.id, await makeThumbnail(tl, m.thumbnail, it.key))
+      // 올린 즉시 기록한다(썸네일에서 실패해도 다시 돌릴 때 같은 영상을 두 번 올리지 않게)
       m.videoId = v.id
+      meta[it.key] = m
+      writeMeta(date, meta)
+      if (long) {
+        try {
+          await setThumbnail(v.id, await makeThumbnail(tl, m.thumbnail, it.key))
+        } catch (e) {
+          console.log(`${it.key} 썸네일 실패(영상은 올라감): ${e.message}`)
+          failures.push(`${it.key}-thumbnail`)
+        }
+      }
       const hist = loadHistory()
       const h = hist.find((x) => x.date === date && x.key === it.key)
       if (h) {
