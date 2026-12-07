@@ -82,7 +82,10 @@
     },
     "program": "talk",
     "publish": "20:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 776.6900000000002,
+    "rendered": "2026-12-07T10:52:19.514Z",
+    "videoId": "2rrys99P-JY"
   },
   "talk-clip1": {
     "title": "입주 인사가 \"생존하셨습니다\"? 장동혁 \"대출 총량규제는 전혀 법률적 근거가 없다\"",
@@ -114,7 +117,10 @@
     },
     "program": "talk",
     "publish": "22:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 57.24,
+    "rendered": "2026-12-07T10:52:41.127Z",
+    "videoId": "Op8sbWlbfyw"
   },
   "usage": {
     "talk": {
