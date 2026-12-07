@@ -13,7 +13,7 @@
 4. `.github/workflows/show.yml`: 한국 시각 22:17에 다음 날 아침 뉴스, 13:47에 그날 저녁 토크쇼를 만들어요.
 
 화면 엔진은 [blocky-shorts](https://github.com/Jojunhyeong/blocky-shorts) 를 바탕으로 이렇게 바꿨어요:
-- **화풍 `look: "studio"`**: 캐리커처 배우(`src/Caricature.tsx`), 매끈한 세트, 실내 반사광
+- **화풍 `look: "studio"`**: 처음 프로토타입 스타일의 단순한 캐리커처 배우(`src/Puppet.tsx`, 기본), 매끈한 세트, 실내 반사광. cast 에 `"style": "detailed"` 를 주면 디테일 버전(`src/Caricature.tsx`), `"model"` 을 주면 Blender 모델(`src/GlbCaricature.tsx`)
 - **세트**: 뉴스 스튜디오(`newsdesk`), 토크쇼(`talkshow`)
 - **대화 모드**: 컷마다 말하는 사람이 대사 전체를 자기 목소리로 읽어요
 - **화면 요소**: 헤드라인 띠, 인용 카드, 아래 띠 자막, 프로그램 이름표, AI 생성 표시
