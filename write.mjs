@@ -6,7 +6,7 @@
 //
 // 인증: CLAUDE_CODE_OAUTH_TOKEN(맥스 구독, `claude setup-token` 으로 발급) 또는 ANTHROPIC_API_KEY.
 // 환경변수: CLAUDE_BIN(기본 claude), CLAUDE_MODEL(기본 opus), WRITE_TURNS(기본 80)
-import { spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { validate } from './validate.mjs'
@@ -29,27 +29,63 @@ const read = (f) => readFileSync(join(ROOT, f), 'utf8')
 const usage = { cost: 0, turns: 0 }
 
 // Claude Code 를 비대화형(-p)으로 부른다. 프롬프트는 표준입력으로, 허용 도구는 맨 뒤에.
+// stream-json 으로 받아 검색·파일 쓰기·검사 같은 진행 상황을 로그에 바로 찍는다(안 그러면 끝날 때까지 멈춘 것처럼 보인다)
 function claudeCode(prompt, { tools, turns }) {
   const bin = process.env.CLAUDE_BIN || 'claude'
   const cmd = [
     '-p',
-    '--output-format', 'json',
+    '--output-format', 'stream-json', '--verbose',
     '--model', process.env.CLAUDE_MODEL || 'opus',
     '--max-turns', String(turns),
     '--allowedTools', ...tools,
   ]
-  const r = spawnSync(bin, cmd, { cwd: ROOT, input: prompt, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 50 * 60_000 })
-  if (r.error) throw new Error(`Claude Code 를 실행하지 못함(${bin}): ${r.error.message}`)
-  let j = null
-  try {
-    j = JSON.parse(r.stdout.trim().split('\n').filter(Boolean).pop() ?? '{}')
-  } catch {
-    throw new Error(`Claude Code 답을 읽지 못함(종료 코드 ${r.status}): ${(r.stdout || r.stderr).slice(0, 600)}`)
-  }
-  usage.cost += j.total_cost_usd ?? 0
-  usage.turns += j.num_turns ?? 0
-  if (j.is_error) throw new Error(`Claude Code 오류(${j.subtype ?? ''}): ${String(j.result ?? '').slice(0, 600)}`)
-  return String(j.result ?? '')
+  const t0 = Date.now()
+  const mm = () => `${String(Math.floor((Date.now() - t0) / 60000)).padStart(2, '0')}:${String(Math.floor(((Date.now() - t0) / 1000) % 60)).padStart(2, '0')}`
+  return new Promise((resolve, reject) => {
+    const child = spawn(bin, cmd, { cwd: ROOT, stdio: ['pipe', 'pipe', 'pipe'] })
+    const timer = setTimeout(() => child.kill('SIGTERM'), 70 * 60_000)
+    let buf = ''
+    let result = null
+    let err = ''
+    const show = (ev) => {
+      if (ev.type === 'assistant') {
+        for (const c of ev.message?.content ?? []) {
+          if (c.type === 'tool_use') {
+            const i = c.input ?? {}
+            const what = c.name === 'WebSearch' ? `🔎 검색: ${i.query}` : c.name === 'WebFetch' ? `📰 기사 읽기: ${i.url}` : c.name === 'Write' ? `✏️ 파일 쓰기: ${relative(ROOT, i.file_path ?? '')}` : c.name === 'Edit' ? `🩹 고치기: ${relative(ROOT, i.file_path ?? '')}` : c.name === 'Bash' ? `🧪 ${i.command}` : `🔧 ${c.name}`
+            console.log(`[${mm()}] ${what}`.slice(0, 200))
+          } else if (c.type === 'text' && c.text?.trim()) console.log(`[${mm()}] 💬 ${c.text.trim().split('\n')[0].slice(0, 160)}`)
+        }
+      } else if (ev.type === 'result') result = ev
+    }
+    child.stdout.on('data', (d) => {
+      buf += d
+      let i
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim()
+        buf = buf.slice(i + 1)
+        if (!line) continue
+        try {
+          show(JSON.parse(line))
+        } catch {
+          /* JSON 이 아닌 줄은 무시 */
+        }
+      }
+    })
+    child.stderr.on('data', (d) => (err += d))
+    child.on('error', (e) => reject(new Error(`Claude Code 를 실행하지 못함(${bin}): ${e.message}`)))
+    child.stdin.end(prompt)
+    child.on('close', (code) => {
+      clearTimeout(timer)
+      if (buf.trim()) try { show(JSON.parse(buf.trim())) } catch { /* 무시 */ }
+      if (!result) return reject(new Error(`Claude Code 가 결과 없이 끝남(종료 코드 ${code}): ${err.slice(-600)}`))
+      usage.cost += result.total_cost_usd ?? 0
+      usage.turns += result.num_turns ?? 0
+      if (result.is_error) return reject(new Error(`Claude Code 오류(${result.subtype ?? ''}): ${String(result.result ?? '').slice(0, 600)}`))
+      console.log(`[${mm()}] 완료 (${result.num_turns ?? '?'}턴)`)
+      resolve(String(result.result ?? ''))
+    })
+  })
 }
 
 // 지난 방송 제목과 조회수(학습용), 최근에 다룬 주제(반복 방지)
@@ -139,12 +175,12 @@ const TOOLS_FIX = ['Read', 'Write', 'Edit', 'Bash(node validate.mjs:*)']
 
 console.log(`${P.name} ${P.program} ${date} 대본 쓰기`)
 const t0 = Date.now()
-const answer = claudeCode(buildPrompt(), { tools: TOOLS_FULL, turns: Number(process.env.WRITE_TURNS ?? 80) })
+const answer = await claudeCode(buildPrompt(), { tools: TOOLS_FULL, turns: Number(process.env.WRITE_TURNS ?? 80) })
 console.log(answer.slice(0, 1500))
 let problems = checkAll()
 for (let round = 1; problems.length && round <= 2; round++) {
   console.log(`\n고칠 곳(${round}차):\n${problems.join('\n')}`)
-  claudeCode(
+  await claudeCode(
     `애국 시사극장 대본 파일에 아래 문제가 있다. 파일을 직접 고치고 \`node validate.mjs <파일> <모드>\` 로 다시 검사해 모두 통과시켜라. 내용(사실·출처)은 바꾸지 말고 형식만 맞춘다. 엔진 설명은 prompts/engine.md, 출연진은 prompts/cast.json.\n\n${problems.join('\n')}`,
     { tools: TOOLS_FIX, turns: 40 },
   )

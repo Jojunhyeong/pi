@@ -55,4 +55,5 @@ for (const f of uniq) {
 }
 writeFileSync(join(dir, `${program}-brief.md`), '# 시험 취재 메모\n')
 writeFileSync(join(dir, `${program}-meta.json`), JSON.stringify(meta, null, 1))
+console.log(JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'WebSearch', input: { query: '오늘 국회 예산안' } }, { type: 'tool_use', name: 'Write', input: { file_path: join(dir, 'news.json') } }] } }))
 console.log(JSON.stringify({ type: 'result', is_error: false, result: `가짜 대본 ${Object.keys(meta).join(', ')}`, num_turns: 1, total_cost_usd: 0 }))

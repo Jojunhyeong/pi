@@ -43,7 +43,7 @@ concurrency:
 jobs:
   write:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs:
       program: ${{ steps.pick.outputs.program }}
       date: ${{ steps.done.outputs.date }}
