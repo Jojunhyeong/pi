@@ -21,6 +21,8 @@ const date = showDate(program, opt('--date', ''))
 const OUT = join(ROOT, 'out')
 const TL = (key) => join(OUT, `${date}-${key}.timeline.json`)
 const CHUNK = Number(process.env.CHUNK_FRAMES ?? 1800)
+// 쇼츠는 세로 1080×1920 이라 한 프레임이 롱폼(720p)보다 3배쯤 무겁다 → 15초씩 더 잘게 나눈다
+const SHORT_CHUNK = Number(process.env.SHORT_CHUNK_FRAMES ?? 450)
 mkdirSync(join(OUT, 'chunks'), { recursive: true })
 
 const compId = (tl) => (tl.long ? 'StoryLong' : 'Story')
@@ -45,9 +47,12 @@ if (cmd === 'plan') {
     tl.long = it.comp === 'long'
     tl.key = it.key
     writeFileSync(TL(it.key), JSON.stringify(tl))
+    const size = tl.long ? CHUNK : SHORT_CHUNK
+    tl.chunk = size
+    writeFileSync(TL(it.key), JSON.stringify(tl))
     const frames = Math.ceil(tl.total * tl.fps)
-    const n = Math.max(1, Math.ceil(frames / CHUNK))
-    for (let i = 0; i < n; i++) chunks.push({ key: it.key, idx: i, from: i * CHUNK, to: Math.min(frames, (i + 1) * CHUNK) - 1 })
+    const n = Math.max(1, Math.ceil(frames / size))
+    for (let i = 0; i < n; i++) chunks.push({ key: it.key, idx: i, from: i * size, to: Math.min(frames, (i + 1) * size) - 1 })
     console.log(`  길이 ${(tl.total / 60).toFixed(1)}분, ${frames}프레임 → ${n}조각`)
   }
   writeFileSync(join(OUT, 'chunks.json'), JSON.stringify(chunks))
@@ -77,7 +82,7 @@ if (cmd === 'plan') {
     if (!existsSync(TL(it.key))) continue
     const tl = JSON.parse(readFileSync(TL(it.key), 'utf8'))
     const parts = readdirSync(join(OUT, 'chunks')).filter((f) => f.startsWith(`${it.key}-`) && /^.+-\d{3}\.mp4$/.test(f) && f.slice(0, -8) === it.key).sort()
-    const want = Math.ceil(Math.ceil(tl.total * tl.fps) / CHUNK)
+    const want = Math.ceil(Math.ceil(tl.total * tl.fps) / (tl.chunk ?? CHUNK))
     if (parts.length !== want) {
       console.log(`${it.key}: 조각이 모자람(${parts.length}/${want}), 건너뜀`)
       continue
