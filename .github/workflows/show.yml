@@ -154,6 +154,7 @@ jobs:
           path: public/tts
           key: tts-${{ needs.write.outputs.date }}-${{ needs.write.outputs.program }}-${{ github.run_id }}
           restore-keys: tts-${{ needs.write.outputs.date }}-${{ needs.write.outputs.program }}-
+      - id: plan
         name: 음성·조각 나누기
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
