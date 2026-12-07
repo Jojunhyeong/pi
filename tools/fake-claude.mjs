@@ -15,7 +15,7 @@ const program = prompt.includes('## 오늘 할 일: 저녁') ? 'talk' : 'news'
 const date = uniq[0]?.date
 if (date && prompt.includes('팩트체커')) {
   const prog = prompt.includes('talk.json') && !prompt.includes('news.json') ? 'talk' : 'news'
-  writeFileSync(join(ROOT, 'stories', date, `${prog}-factcheck.json`), JSON.stringify([
+  writeFileSync(join(ROOT, prompt.match(/결과를 (stories\/\S+?\.json) 에/)?.[1] ?? `stories/${date}/${prog}-factcheck.json`), JSON.stringify([
     { file: `${prog}.json`, shot: 2, claim: '멘사코리아는 154라고 밝혔습니다.', verdict: '수정', fixed: '후보자 측 청문회 준비단은 154라고 밝혔습니다.', source: 'https://example.com/a', note: '154는 준비단 발표' },
     { file: `${prog}.json`, shot: 1, claim: '4선 의원 13명 초청', verdict: '확인', source: 'https://example.com/b', note: '' },
   ]))

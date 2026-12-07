@@ -2,7 +2,7 @@ name: show
 
 # 하루 두 번: 밤에 "내일 아침 뉴스" 대본, 낮에 "오늘 저녁 토크쇼" 대본을 쓴다.
 #   1) write  : Claude Code(맥스 구독)가 웹 검색 → 대본·제목·출처 작성 → 실행 요약에 대본을 펼쳐 둔다
-#   2) voice  : environment "review" 승인을 기다린다(휴대폰 GitHub 앱에서 Review deployments → Approve). 승인되면 음성(Google TTS)·1분 조각 나누기
+#   2) voice  : 음성(Google TTS)·1분 조각 나누기 (사람 승인 없음: write 단계의 팩트체크 2회를 통과해야만 여기로 온다)
 #   3) render : 조각마다 서버 한 대씩 동시에 렌더(공개 레포는 무료로 여러 대)
 #   4) finish : 이어 붙이기 → 비공개 업로드 + 공개 예약(뉴스 08:00, 토크쇼 20:00 등) → 기록 저장
 # GitHub 예약 실행은 몇 시간씩 늦을 수 있다. 정시에 돌리려면 README 의 "외부 크론" 대로 workflow_dispatch 를 부른다.
@@ -102,12 +102,11 @@ jobs:
             stories/history.json
           retention-days: 3
 
-  # 승인되면 음성(TTS)을 만들고 영상을 1분짜리 조각으로 나눈다
+  # 음성(TTS)을 만들고 영상을 1분짜리 조각으로 나눈다
   voice:
     needs: write
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    environment: review # Settings → Environments → review → Required reviewers 에 본인을 넣으면 여기서 승인 대기
     outputs:
       chunks: ${{ steps.plan.outputs.chunks }}
     steps:
