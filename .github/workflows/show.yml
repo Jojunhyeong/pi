@@ -32,6 +32,10 @@ on:
         description: '예약 없이 비공개로만 올리기'
         type: boolean
         default: false
+      publish_now:
+        description: '시간표 무시하고 렌더 끝나면 바로 공개'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -139,6 +143,7 @@ jobs:
           ARGS="--program ${{ needs.write.outputs.program }} --date ${{ needs.write.outputs.date }}"
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ inputs.private_only }}" = "true" ]; then ARGS="$ARGS --private"; fi
+          if [ "${{ inputs.publish_now }}" = "true" ]; then ARGS="$ARGS --publish-now"; fi
           node run.mjs $ARGS
 
       # 업로드한 영상은 공개 전까지 비공개라 여기 남기지 않는다(공개 저장소의 Artifacts 는 누구나 받을 수 있다)
