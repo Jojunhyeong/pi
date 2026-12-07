@@ -102,7 +102,8 @@
     },
     "program": "news",
     "publish": "08:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 510.9000000000001
   },
   "news-clip1": {
     "title": "IQ 163이 154로? 행안부 장관 후보자 학력 누락 사과 정리",
@@ -141,7 +142,8 @@
     ],
     "program": "news",
     "publish": "08:30",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 60.56000000000001
   },
   "news-clip2": {
     "title": "여당 전 대표가 자기 당에 '무' 자 7번? 정청래 회견 정리",
@@ -180,7 +182,8 @@
     ],
     "program": "news",
     "publish": "12:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 47.67000000000001
   },
   "usage": {
     "news": {
