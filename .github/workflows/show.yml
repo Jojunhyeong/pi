@@ -13,6 +13,10 @@ on:
     - cron: '23 * * * *' # 매시 23분(정각은 몰려서 빠지기 쉽다)
   workflow_dispatch:
     inputs:
+      auto:
+        description: '자동(외부 크론용): 아래 값은 무시하고 매시 예약과 똑같이 "할 일 남았나"부터 본다'
+        type: boolean
+        default: false
       program:
         description: '프로그램'
         type: choice
@@ -63,7 +67,7 @@ jobs:
       - id: due
         name: 할 일 남았나
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.auto }}" != "true" ]; then
             P="${{ inputs.program }}"
             D="${{ inputs.date }}"
             if [ -z "$D" ]; then D=$(node -e "import('./lib.mjs').then(m=>console.log(m.showDate('$P','')))"); fi
@@ -73,7 +77,7 @@ jobs:
             UPLOAD="${{ vars.UPLOAD }}" node tools/due.mjs
           fi
       - name: 시도 횟수 기록
-        if: github.event_name == 'schedule' && (steps.due.outputs.run == 'true' || steps.due.outputs.gave_up == 'true')
+        if: (github.event_name == 'schedule' || inputs.auto) && (steps.due.outputs.run == 'true' || steps.due.outputs.gave_up == 'true')
         run: |
           bash tools/save.sh "시도 ${{ steps.due.outputs.program }} ${{ steps.due.outputs.date }}" stories/${{ steps.due.outputs.date }}/attempts.json
       - name: 포기(3번 실패) 알림

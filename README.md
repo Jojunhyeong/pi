@@ -32,23 +32,24 @@
 
 선택 Variables: `UPLOAD`(`on` 일 때만 YouTube 에 올려요. YouTube API 감사를 통과하기 전에는 올려도 비공개로 묶이니 비워 두면 렌더까지만 하고 영상은 실행의 Artifacts `videos-N` 에 2일 보관), `CLAUDE_MODEL`(기본 `opus`), `LONG_RES`(롱폼 세로 해상도, 기본 `720`. 렌더 시간이 남으면 `1080`).
 
-### 2. 정시 실행 (권장)
-GitHub 예약 실행은 몇 시간씩 늦을 수 있어요(블록 쇼츠에서 19:00 예약이 03:35에 돈 적이 있어요). [cron-job.org](https://cron-job.org) 같은 외부 크론에서 아래 요청을 보내면 거의 정시에 시작돼요.
+### 2. 정시 실행 (외부 크론, 안전장치)
+GitHub 예약 실행은 늦거나 빠질 수 있어요(2026-12-07 13:47 토크쇼 예약이 아예 안 돌았어요). [cron-job.org](https://cron-job.org) 같은 외부 크론이 아래 요청을 보내면 거의 정시에 시작돼요. `auto: true` 라서 매시 예약과 똑같이 "할 일 남았나"부터 보고, 이미 끝난 회차면 몇 초 만에 끝나요(여러 번 불러도 안전).
 
 ```
 POST https://api.github.com/repos/Jojunhyeong/pi/actions/workflows/show.yml/dispatches
 Authorization: Bearer <fine-grained 토큰: 이 레포만, Actions 읽기·쓰기>
 Accept: application/vnd.github+json
+Content-Type: application/json
 
-{"ref":"main","inputs":{"program":"news"}}     ← 매일 22:00 (한국)
-{"ref":"main","inputs":{"program":"talk"}}     ← 매일 13:30 (한국)
+{"ref":"main","inputs":{"auto":"true"}}
 ```
-외부 크론을 써도 매시 예약은 그대로 둬도 돼요(같은 회차를 여러 번 돌아도 끝낸 편은 건너뛰어요).
+보낼 시각(한국): **13:05, 15:05, 21:05, 23:05** (뒤의 두 번은 앞이 실패했을 때 다시 시도). 매시 예약도 그대로 둬요.
+토큰은 크론 서비스에만 넣고 저장소·로그·채팅에는 적지 않아요. 만료일을 정해 두고 만료 전에 새로 바꿔요.
 
 ## 손으로 할 일
 
 - **토크쇼 프리미어**: 유튜브 API 로는 "최초 공개" 지정이 안 돼서, 업로드된 토크쇼를 유튜브 스튜디오에서 **최초 공개로 설정** 해야 해요(1분). 그래야 공개 시각에 실시간 채팅과 슈퍼챗이 열려요.
-- **YouTube API 심사**: 심사 전에는 API로 올린 영상이 비공개로 묶여요. Google 에 감사(audit)를 신청하고, 그 전까지는 스튜디오에서 공개로 직접 바꿔요.
+- **업로드 켜고 끄기**: 저장소 변수 `UPLOAD=on` 이면 자동 업로드(예약 공개), 아니면 렌더까지만 하고 영상은 Artifacts 에 남겨요.
 
 ## 채널 바꾸기
 
