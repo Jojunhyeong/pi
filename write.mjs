@@ -191,6 +191,38 @@ if (problems.length) {
   process.exit(1)
 }
 
+// 팩트체크: 대본을 쓴 세션과 따로, 새 세션의 Claude 가 모든 사실 주장을 출처 기사와 대조해 고친다.
+// (쓴 사람이 스스로 검사하면 같은 착각을 반복한다. 2026-12-07 첫 실행에서 "멘사코리아가 154라고 밝혔다"는
+//  잘못된 귀속이 나왔다. 실제로 154 를 밝힌 건 후보자 측 청문회 준비단이었다)
+const FC = join(dir, `${program}-factcheck.json`)
+if (process.env.SKIP_FACTCHECK !== '1') {
+  console.log('\n팩트체크')
+  await claudeCode(
+    `너는 시사 채널 "애국 시사극장"의 팩트체커다. 작가와는 다른 사람이고, 대본이 틀렸다고 가정하고 검사한다.
+
+검사할 파일: ${P.items.map((i) => rel(join(dir, `${i.key}.json`))).join(', ')} 와 ${rel(join(dir, `${program}-meta.json`))}(제목·설명). 취재 메모는 ${rel(join(dir, `${program}-brief.md`))}.
+
+1. 대본의 say·card·headline 과 meta 의 title·description 에서 **사실 주장**을 모두 뽑는다: 숫자, 날짜, 순서, 인용문(따옴표), 그리고 특히 **누가 말했다/밝혔다/제기했다/비판했다(귀속)**.
+2. 주장마다 출처 기사를 WebFetch 로 직접 열어 대조한다. 출처가 부족하면 WebSearch 로 다른 언론 보도를 찾는다. 인용문은 기사에 그 문장이 실제로 있는지 글자 그대로 확인한다.
+3. 판정: 확인(기사와 일치) / 수정(틀려서 고침) / 삭제(확인할 수 없어 뺌) / 완화(단정 대신 "~라는 보도가 나왔다", "~의혹" 으로 바꿈).
+4. 틀린 것과 확인 못 한 인용·귀속은 **대본 파일을 직접 고친다**. 실존 인물에 대한 단정, 의혹을 사실처럼 쓴 표현, 출처와 다른 날짜·숫자는 반드시 고친다. 의견·풍자 대사(캐릭터의 반응, 비꼼)는 사실 주장이 아니므로 그대로 둔다.
+5. 고친 파일은 \`node validate.mjs <파일> <모드>\` 로 다시 검사해 통과시킨다. 모드: ${P.items.map((i) => `${i.key}.json → ${i.mode}`).join(', ')}.
+6. 결과를 ${rel(FC)} 에 JSON 배열로 쓴다: [{ "file": "news.json", "shot": 컷 번호(1부터, meta 면 0), "claim": "원래 문장", "verdict": "확인|수정|삭제|완화", "fixed": "고친 문장(수정·완화일 때)", "source": "확인한 기사 URL", "note": "한 줄 근거" }]
+7. 끝나면 판정별 개수를 한 줄로 답한다.`,
+    { tools: ['WebSearch', 'WebFetch', 'Read', 'Write', 'Edit', 'Bash(node validate.mjs:*)'], turns: Number(process.env.FACTCHECK_TURNS ?? 70) },
+  )
+  problems = checkAll()
+  if (problems.length) {
+    console.log(`\n팩트체크 후 형식 오류:\n${problems.join('\n')}`)
+    process.exit(1)
+  }
+  if (existsSync(FC)) {
+    const fc = JSON.parse(readFileSync(FC, 'utf8'))
+    const n = (v) => fc.filter((x) => x.verdict === v).length
+    console.log(`팩트체크: 확인 ${n('확인')}, 수정 ${n('수정')}, 완화 ${n('완화')}, 삭제 ${n('삭제')}`)
+  } else console.log('경고: 팩트체크 결과 파일이 없음')
+}
+
 // meta.json 에 합치고 기록을 남긴다
 const pm = JSON.parse(readFileSync(join(dir, `${program}-meta.json`), 'utf8'))
 const meta = readMeta(date)

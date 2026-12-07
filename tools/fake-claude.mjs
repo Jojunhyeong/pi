@@ -13,6 +13,15 @@ const files = [...prompt.matchAll(/stories\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]+)\.j
 const uniq = [...new Map(files.map((f) => [f.key, f])).values()]
 const program = prompt.includes('## 오늘 할 일: 저녁') ? 'talk' : 'news'
 const date = uniq[0]?.date
+if (date && prompt.includes('팩트체커')) {
+  const prog = prompt.includes('talk.json') && !prompt.includes('news.json') ? 'talk' : 'news'
+  writeFileSync(join(ROOT, 'stories', date, `${prog}-factcheck.json`), JSON.stringify([
+    { file: `${prog}.json`, shot: 2, claim: '멘사코리아는 154라고 밝혔습니다.', verdict: '수정', fixed: '후보자 측 청문회 준비단은 154라고 밝혔습니다.', source: 'https://example.com/a', note: '154는 준비단 발표' },
+    { file: `${prog}.json`, shot: 1, claim: '4선 의원 13명 초청', verdict: '확인', source: 'https://example.com/b', note: '' },
+  ]))
+  console.log(JSON.stringify({ type: 'result', is_error: false, result: '확인 1, 수정 1', num_turns: 1 }))
+  process.exit(0)
+}
 if (!date || !prompt.includes('# 채널 바이블')) {
   console.log(JSON.stringify({ type: 'result', is_error: false, result: '고칠 것 없음', num_turns: 1 }))
   process.exit(0)

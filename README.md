@@ -8,10 +8,11 @@
 ## 흐름
 
 1. **`write.mjs`**: Claude Code(맥스 구독)가 웹 검색으로 최근 36시간 정치 뉴스를 모아요. 취재 메모와 출처(`stories/<날짜>/<program>-brief.md`), 대본 JSON, 제목·설명·출처(meta)를 쓰고, `validate.mjs` 를 통과할 때까지 스스로 고쳐요.
-2. **승인**: GitHub Actions 실행 요약에 대본이 펼쳐져요. 휴대폰 GitHub 앱에서 읽고 **Review deployments → Approve** 를 누르면 다음 단계로 넘어가요.
-3. **`render.mjs`**: Google TTS(캐릭터별 Chirp 3 HD 한국어 목소리)로 음성을 만들고, 영상을 1분짜리 조각으로 나눠 **서버 여러 대에서 동시에** Remotion + Three.js 로 렌더한 뒤 이어 붙여요(8분 롱폼도 20~30분).
-4. **`run.mjs --prebuilt`**: 완성된 영상을 **비공개 업로드 + 공개 예약**하고, 롱폼은 썸네일도 올려요.
-5. `.github/workflows/show.yml`: write → voice(승인) → render(조각마다 동시에) → finish. 한국 시각 22:17에 다음 날 아침 뉴스, 13:47에 그날 저녁 토크쇼를 만들어요.
+2. **팩트체크**: 대본을 쓴 세션과 별개인 새 Claude 세션이 모든 사실 주장(숫자·날짜·인용·"누가 밝혔다")을 출처 기사와 대조해서, 틀린 건 고치고 확인 못 한 건 빼거나 완화해요. 결과는 `<program>-factcheck.json` 과 검토 요약 맨 위 표에 나와요.
+3. **승인**: GitHub Actions 실행 요약에 팩트체크 표와 대본이 펼쳐져요. 휴대폰 GitHub 앱에서 읽고 **Review deployments → Approve** 를 누르면 다음 단계로 넘어가요.
+4. **`render.mjs`**: Google TTS(캐릭터별 Chirp 3 HD 한국어 목소리)로 음성을 만들고, 영상을 1분짜리 조각으로 나눠 **서버 여러 대에서 동시에** Remotion + Three.js 로 렌더한 뒤 이어 붙여요(8분 롱폼도 20~30분).
+5. **`run.mjs --prebuilt`**: 완성된 영상을 **비공개 업로드 + 공개 예약**하고, 롱폼은 썸네일도 올려요.
+6. `.github/workflows/show.yml`: write → voice(승인) → render(조각마다 동시에) → finish. 한국 시각 22:17에 다음 날 아침 뉴스, 13:47에 그날 저녁 토크쇼를 만들어요.
 
 화면 엔진은 [blocky-shorts](https://github.com/Jojunhyeong/blocky-shorts) 를 바탕으로 이렇게 바꿨어요:
 - **화풍 `look: "studio"`**: 처음 프로토타입 스타일의 단순한 캐리커처 배우(`src/Puppet.tsx`, 기본), 매끈한 세트, 실내 반사광. cast 에 `"style": "detailed"` 를 주면 디테일 버전(`src/Caricature.tsx`), `"model"` 을 주면 Blender 모델(`src/GlbCaricature.tsx`)
