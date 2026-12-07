@@ -6,13 +6,13 @@
   "title": "영상 제목과 같게",
   "mode": "dialogue",
   "captions": "bar",
-  "show": { "name": "보수 늬우스", "color": "#e03131" },
+  "show": { "name": "애국 시사극장", "color": "#c8102e" },
   "cast": { ...cast.json 에서 이 편에 나오는 배우만 그대로 복사... },
   "shots": [ ... ]
 }
 ```
 - `captions`: 16:9 롱폼(news, talk)은 `"bar"`(아래 띠 자막), 9:16 쇼츠(clip)는 `"big"`(가운데 큰 자막).
-- `show.name`: news 는 "보수 늬우스", talk 은 "블록 토크쇼". 쇼츠도 원래 프로그램 이름을 쓴다.
+- `show.name`: 언제나 "애국 시사극장". `show.color` 는 "#c8102e".
 
 ## 컷(shot)
 컷마다 **대사 한 줄을 한 배우가** 말한다. 대사 길이만큼 컷이 이어진다(한국어 TTS 는 1초에 약 5.5자).

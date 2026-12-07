@@ -60,12 +60,12 @@ function pastNotes() {
 }
 
 const taskFor = {
-  news: `## 오늘 할 일: 아침 뉴스 "보수 늬우스" (${date} 아침 8시 공개)
+  news: `## 오늘 할 일: 아침 뉴스 "애국 시사극장 아침뉴스" (${date} 아침 8시 공개)
 1. 웹 검색으로 최근 36시간의 한국 정치 뉴스를 넓게 훑고, 보수 시청자가 가장 관심 가질 소식 4~6개를 고른다. 여러 언론사를 교차 확인한다(보수·진보 매체 모두). 항목마다 사실, 숫자, 실제 발언, 출처 URL 을 ${rel(join(dir, 'news-brief.md'))} 에 정리한다. 확인 안 된 내용은 버린다.
 2. 롱폼 대본 ${rel(join(dir, 'news.json'))} (16:9, 6~10분, 모드 news): set 은 newsdesk, 진행 봉팔 + 미나.
    - 오프닝(인사 + 오늘 헤드라인 세 줄 예고) → 소식마다 [봉팔이 사실 전달(headline 띠) → 미나가 숫자·과거 발언 정리(card) → 둘의 짧은 주고받기로 '우파의 시선' 한마디] → "오늘의 한 줄"(가장 웃긴 펀치) → 클로징(저녁 토크쇼 예고, 구독·좋아요 한마디).
 3. 쇼츠 대본 두 편 ${rel(join(dir, 'news-clip1.json'))}, ${rel(join(dir, 'news-clip2.json'))} (9:16, 40~58초, 모드 clip, captions "big"): 각각 가장 센 소식 하나. 첫 컷이 2초 안에 궁금하게 만드는 훅, 마지막 컷은 "자세한 건 아침 뉴스에서" 같은 한 줄.`,
-  talk: `## 오늘 할 일: 저녁 "블록 토크쇼" (${date} 저녁 8시 공개)
+  talk: `## 오늘 할 일: 저녁 "애국 시사극장 토크쇼" (${date} 저녁 8시 공개)
 1. 웹 검색으로 최근 36시간의 한국 정치 이슈 중 논쟁이 큰 주제 2~3개를 고른다. 같은 날 아침 뉴스(${rel(join(dir, 'news-brief.md'))} 가 있으면 참고)보다 깊게 판다. 사실, 숫자, 양측 주장, 실제 발언, 출처 URL 을 ${rel(join(dir, 'talk-brief.md'))} 에 정리한다.
 2. 롱폼 대본 ${rel(join(dir, 'talk.json'))} (16:9, 12~18분, 모드 talk): set 은 talkshow, 자리 1 봉팔(진행), 2 강철, 3 순덕 할머니, 4 미나.
    - 오프닝 → 주제마다 [봉팔이 쟁점 소개 → 미나가 팩트(card) → 강철이 흥분해서 비판 → 순덕 할머니가 상식으로 한 방 → 봉팔이 정리] → "곽갑수의 말바꾸기 극장" 콩트 1~2분(가상 정치인 곽갑수가 같은 날 말을 세 번 바꾸는 상황극. set 은 street/room/shop 중 하나, 오늘 주제를 은유하되 실존 인물을 흉내 내지 않는다) → "시청자 질문" 코너(슈퍼챗·댓글로 질문을 보내 달라는 안내) → 클로징.
@@ -74,7 +74,7 @@ const taskFor = {
 
 function buildPrompt() {
   const keys = P.items.map((i) => i.key)
-  return `너는 유튜브 채널 "블록 보수 늬우스"의 작가다. 아래 바이블과 엔진 설명을 지켜 오늘 방송 대본을 파일로 만든다.
+  return `너는 유튜브 채널 "애국 시사극장"의 작가다. 아래 바이블과 엔진 설명을 지켜 오늘 방송 대본을 파일로 만든다.
 
 # 채널 바이블
 ${read('prompts/bible.md')}
@@ -91,7 +91,7 @@ ${pastNotes()}
 ${taskFor[program]}
 
 ## 형식 규칙
-- 대본 JSON 의 맨 위 필드: "title", "mode": "dialogue", "look": "studio", "captions"(롱폼 "bar", 쇼츠 "big"), "show": { "name": "${P.name}", "color": "#e03131" }, "cast", "shots".
+- 대본 JSON 의 맨 위 필드: "title", "mode": "dialogue", "look": "studio", "captions"(롱폼 "bar", 쇼츠 "big"), "show": { "name": "${P.name}", "color": "#c8102e" }, "cast", "shots".
 - 대본을 쓴 뒤 반드시 \`node validate.mjs <파일> <모드>\` 로 검사하고, 통과할 때까지 고친다. 모드: ${P.items.map((i) => `${i.key}.json → ${i.mode}`).join(', ')}.
 - 마지막으로 ${rel(join(dir, `${program}-meta.json`))} 에 이 JSON 을 쓴다:
   { ${keys.map((k) => `"${k}": { "title": "...", "description": "영상 설명 3~5줄(사실 요약)", "tags": ["10개 안팎"], "sources": [{ "title": "기사 제목", "outlet": "언론사", "url": "https://...", "date": "YYYY-MM-DD" }]${k === program ? ', "thumbnail": { "shot": 썸네일로 쓸 컷 번호, "text": "썸네일 글씨 14자 이하" }' : ''} }`).join(', ')} }
@@ -137,7 +137,7 @@ function checkAll() {
 const TOOLS_FULL = ['WebSearch', 'WebFetch', 'Read', 'Write', 'Edit', 'Glob', 'Bash(node validate.mjs:*)']
 const TOOLS_FIX = ['Read', 'Write', 'Edit', 'Bash(node validate.mjs:*)']
 
-console.log(`${P.name} ${date} 대본 쓰기`)
+console.log(`${P.name} ${P.program} ${date} 대본 쓰기`)
 const t0 = Date.now()
 const answer = claudeCode(buildPrompt(), { tools: TOOLS_FULL, turns: Number(process.env.WRITE_TURNS ?? 80) })
 console.log(answer.slice(0, 1500))
@@ -145,7 +145,7 @@ let problems = checkAll()
 for (let round = 1; problems.length && round <= 2; round++) {
   console.log(`\n고칠 곳(${round}차):\n${problems.join('\n')}`)
   claudeCode(
-    `블록 보수 늬우스 대본 파일에 아래 문제가 있다. 파일을 직접 고치고 \`node validate.mjs <파일> <모드>\` 로 다시 검사해 모두 통과시켜라. 내용(사실·출처)은 바꾸지 말고 형식만 맞춘다. 엔진 설명은 prompts/engine.md, 출연진은 prompts/cast.json.\n\n${problems.join('\n')}`,
+    `애국 시사극장 대본 파일에 아래 문제가 있다. 파일을 직접 고치고 \`node validate.mjs <파일> <모드>\` 로 다시 검사해 모두 통과시켜라. 내용(사실·출처)은 바꾸지 말고 형식만 맞춘다. 엔진 설명은 prompts/engine.md, 출연진은 prompts/cast.json.\n\n${problems.join('\n')}`,
     { tools: TOOLS_FIX, turns: 40 },
   )
   problems = checkAll()

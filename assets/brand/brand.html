@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;font-family:'Noto Sans CJK KR',sans-serif}
+.logo{width:800px;height:800px;position:relative;overflow:hidden;background:#0d1530}
+.logo .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 38%,#24386b 0%,#14213d 55%,#0b1226 100%)}
+.logo .ring{position:absolute;inset:18px;border-radius:50%;border:22px solid #c8102e;box-shadow:inset 0 0 0 8px #f2c14e,0 0 0 8px #f2c14e}
+.logo .rays{position:absolute;inset:60px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,193,78,.10) 0 8deg,transparent 8deg 20deg)}
+.logo img{position:absolute;left:50%;top:92px;height:470px;transform:translateX(-50%);filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.ribbon{position:absolute;left:50%;transform:translateX(-50%);bottom:132px;width:620px;height:150px;background:#c8102e;border:8px solid #f2c14e;border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.ribbon b{font-weight:900;font-size:96px;letter-spacing:-3px;color:#fff8e7;text-shadow:0 5px 0 #7a0a1c}
+.ribbon:before,.ribbon:after{content:'';position:absolute;top:34px;width:70px;height:110px;background:#9b0c24;z-index:-1;border:8px solid #f2c14e}
+.ribbon:before{left:-54px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.ribbon:after{right:-54px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.star{position:absolute;top:66px;left:50%;transform:translateX(-50%);color:#f2c14e;font-size:44px;letter-spacing:22px}
+
+.banner{width:2560px;height:1440px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#26407a 0%,#14213d 45%,#090f22 100%)}
+.curtain{position:absolute;top:0;bottom:0;width:470px;background:repeating-linear-gradient(90deg,#7d0a1d 0 30px,#b0122d 30px 70px,#d7263f 70px 92px,#a50f29 92px 130px);box-shadow:inset 0 -80px 120px rgba(0,0,0,.5)}
+.curtain.l{left:0;border-bottom-right-radius:60% 30%}
+.curtain.r{right:0;border-bottom-left-radius:60% 30%}
+.valance{position:absolute;top:0;left:0;right:0;height:150px;background:repeating-linear-gradient(90deg,#9e0f27 0 60px,#c8102e 60px 120px);border-bottom:14px solid #f2c14e;border-radius:0 0 50% 50%/0 0 60px 60px}
+.spot{position:absolute;top:120px;width:900px;height:1300px;background:radial-gradient(ellipse at 50% 0,rgba(255,240,200,.18),transparent 65%)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(#3a2216,#1d110b);border-top:12px solid #f2c14e}
+.safe{position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;padding:0 24px}
+.safe img{height:340px;margin-top:20px;filter:drop-shadow(0 20px 26px rgba(0,0,0,.5))}
+.word{margin-left:40px;flex:1;white-space:nowrap}
+.word .kicker{display:inline-block;background:#c8102e;color:#fff8e7;font-weight:900;font-size:32px;padding:6px 20px;border-radius:8px;border:4px solid #f2c14e}
+.word h1{font-weight:900;font-size:100px;letter-spacing:-4px;line-height:1.02;color:#fff8e7;text-shadow:0 8px 0 #c8102e,0 14px 24px rgba(0,0,0,.5);margin-top:10px}
+.word p{color:#f2c14e;font-weight:900;font-size:34px;margin-top:18px}
+.word p span{color:#dfe6ff;font-weight:700;font-size:34px;margin-left:16px}
+</style></head><body>
+<div class="logo" id="logo"><div class="disc"></div><div class="rays"></div><div class="ring"></div>
+<img src="logo-3d-crop.png"><div class="ribbon"><b>애국 시사극장</b></div></div>
+<div class="banner" id="banner"><div class="spot" style="left:300px"></div><div class="spot" style="right:300px"></div>
+<div class="floor"></div><div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
+<div class="safe"><img src="lineup-3d-crop.png"><div class="word"><div class="kicker">팩트로 웃기고 팩트로 때린다</div><h1>애국 시사극장</h1><p>매일 아침 8시 뉴스 · 저녁 8시 토크쇼</p></div></div></div>
+</body></html>

@@ -6,7 +6,7 @@ import { PROGRAMS, readMeta, storyDir } from '../lib.mjs'
 
 const [date, program] = process.argv.slice(2)
 const meta = readMeta(date)
-const out = [`# ${PROGRAMS[program].name} ${date} 대본 검토`, '', '아래를 읽고 문제가 없으면 실행 화면 위쪽의 **Review deployments → 승인**을 누르세요. 승인하면 음성·렌더·업로드가 시작됩니다.', '']
+const out = [`# ${PROGRAMS[program].name} ${PROGRAMS[program].program} ${date} 대본 검토`, '', '아래를 읽고 문제가 없으면 실행 화면 위쪽의 **Review deployments → 승인**을 누르세요. 승인하면 음성·렌더·업로드가 시작됩니다.', '']
 for (const it of PROGRAMS[program].items) {
   const f = join(storyDir(date), `${it.key}.json`)
   if (!existsSync(f)) continue

@@ -44,7 +44,7 @@ function story(mode) {
       actors,
     }
   })
-  return { title: `시험 대본 ${mode}`, mode: 'dialogue', look: 'studio', captions: mode === 'clip' ? 'big' : 'bar', show: { name: program === 'talk' ? '블록 토크쇼' : '보수 늬우스', color: '#e03131' }, cast, shots }
+  return { title: `시험 대본 ${mode}`, mode: 'dialogue', look: 'studio', captions: mode === 'clip' ? 'big' : 'bar', show: { name: '애국 시사극장', color: '#c8102e' }, cast, shots }
 }
 const meta = {}
 for (const f of uniq) {

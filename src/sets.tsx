@@ -437,11 +437,21 @@ const TalkShow: React.FC = () => (
   </>
 )
 
+// 빈 무대: 배경 없이(투명) 조명만. 로고·배너·썸네일에 캐릭터만 오려 쓸 때
+const Void: React.FC = () => (
+  <>
+    <hemisphereLight args={['#ffffff', '#8a7a70', 1.4]} />
+    <directionalLight position={[-4, 7, 9]} color="#fff4e6" intensity={1.5} castShadow />
+    <directionalLight position={[5, 4, -6]} color="#ffb3a6" intensity={1.4} />
+    <directionalLight position={[0, 3, 10]} color="#e6ecff" intensity={0.5} />
+  </>
+)
+
 export const SetScene: React.FC<{ set: SetName; time?: TimeOfDay; snow?: boolean; t: number }> = ({ set, time = 'day', snow = false, t }) => {
-  const indoor = ['room', 'shop', 'school', 'kitchen', 'newsdesk', 'talkshow'].includes(set)
+  const indoor = ['room', 'shop', 'school', 'kitchen', 'newsdesk', 'talkshow', 'void'].includes(set)
   return (
     <EnvCtx.Provider value={{ time, snow: snow && !indoor, t }}>
-      {set === 'newsdesk' ? <NewsDesk /> : set === 'talkshow' ? <TalkShow /> : set === 'room' ? <Room /> : set === 'park' ? <Park /> : set === 'shop' ? <Shop /> : set === 'school' ? <School /> : set === 'kitchen' ? <Kitchen /> : <Street />}
+      {set === 'void' ? <Void /> : set === 'newsdesk' ? <NewsDesk /> : set === 'talkshow' ? <TalkShow /> : set === 'room' ? <Room /> : set === 'park' ? <Park /> : set === 'shop' ? <Shop /> : set === 'school' ? <School /> : set === 'kitchen' ? <Kitchen /> : <Street />}
       <Snowfall />
     </EnvCtx.Provider>
   )

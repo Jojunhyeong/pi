@@ -19,7 +19,8 @@ export function addDays(date, n) {
 //   talk: 낮에 대본을 쓰고 그날 저녁 8시 공개(유튜브 스튜디오에서 프리미어로 바꿀 수 있다). 쇼츠는 22:00
 export const PROGRAMS = {
   news: {
-    name: '보수 늬우스',
+    name: '애국 시사극장',
+    program: '아침뉴스',
     items: [
       { key: 'news', mode: 'news', comp: 'long', publish: '08:00' },
       { key: 'news-clip1', mode: 'clip', comp: 'short', publish: '08:30' },
@@ -29,7 +30,8 @@ export const PROGRAMS = {
     rollover: 9,
   },
   talk: {
-    name: '블록 토크쇼',
+    name: '애국 시사극장',
+    program: '토크쇼',
     items: [
       { key: 'talk', mode: 'talk', comp: 'long', publish: '20:00' },
       { key: 'talk-clip1', mode: 'clip', comp: 'short', publish: '22:00' },

@@ -16,12 +16,12 @@ const serveUrl = await bundle({ entryPoint: resolve('src/index.ts'), publicDir: 
 
 for (const [i, shot] of spec.shots.entries()) {
   const timeline = {
-    title: '', cast: spec.cast, fps: 30, total: 1,
+    title: '', cast: spec.cast, look: spec.look, clean: true, fps: 30, total: 1,
     shots: [{ say: '', ...shot, start: 0, dur: 1, audio: '', chunks: [] }],
   }
   const inputProps = { timeline }
   const composition = await selectComposition({ serveUrl, id: spec.comp ?? 'Square', inputProps, browserExecutable, chromiumOptions })
   const output = spec.shots.length > 1 ? spec.out.replace(/\.png$/, `-${i + 1}.png`) : spec.out
-  await renderStill({ composition, serveUrl, output, frame: 15, inputProps, browserExecutable, chromiumOptions })
+  await renderStill({ composition, serveUrl, output, frame: 15, inputProps, browserExecutable, chromiumOptions, imageFormat: 'png' })
   console.log(output)
 }

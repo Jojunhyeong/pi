@@ -2,7 +2,7 @@
 // 렌더러는 프레임마다 이 함수들만 부른다(같은 프레임이면 언제나 같은 그림).
 import type { Vec3 } from './timeline'
 
-export type SetName = 'street' | 'room' | 'park' | 'shop' | 'school' | 'kitchen' | 'newsdesk' | 'talkshow'
+export type SetName = 'street' | 'room' | 'park' | 'shop' | 'school' | 'kitchen' | 'newsdesk' | 'talkshow' | 'void'
 export type Gesture = 'idle' | 'walk' | 'run' | 'cry' | 'shock' | 'point' | 'wave' | 'cheer' | 'sad' | 'hug' | 'vanish' | 'angry' | 'laugh' | 'eat' | 'sleep' | 'fall'
 export type Mood = 'normal' | 'happy' | 'sad' | 'shock' | 'cry' | 'angry' | 'sleep'
 

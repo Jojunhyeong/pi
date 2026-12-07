@@ -3,8 +3,8 @@
  "mode": "dialogue",
  "captions": "bar",
  "show": {
-  "name": "보수 늬우스",
-  "color": "#e03131"
+  "name": "애국 시사극장",
+  "color": "#c8102e"
  },
  "cast": {
   "bongpal": {
@@ -94,12 +94,12 @@
  },
  "shots": [
   {
-   "say": "안녕하십니까, 블록 보수 늬우스 봉팔입니다. 오늘 아침 소식 바로 전해드립니다.",
+   "say": "안녕하십니까, 애국 시사극장 봉팔입니다. 오늘 아침 소식 바로 전해드립니다.",
    "set": "newsdesk",
    "cam": "mid",
    "music": "tense",
    "speaker": "bongpal",
-   "headline": "오늘의 보수 늬우스 · 12월 8일",
+   "headline": "애국 시사극장 아침뉴스 · 12월 8일",
    "actors": [
     {
      "id": "bongpal",
