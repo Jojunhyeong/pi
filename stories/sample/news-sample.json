@@ -18,7 +18,8 @@
    "headW": 1.0,
    "nose": 0.15,
    "age": "adult",
-   "voice": "Orus"
+   "voice": "Orus",
+   "model": "bongpal"
   },
   "mina": {
    "name": "미나",

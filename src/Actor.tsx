@@ -7,6 +7,7 @@ import type { CastMember, Mood, Pose } from './story'
 import { AGE_SIZE } from './story'
 import { useLook } from './style'
 import { Caricature } from './Caricature'
+import { GlbCaricature } from './GlbCaricature'
 
 const H = 1.1 // 머리 크기(몸보다 살짝 큰 귀여운 비율)
 
@@ -253,7 +254,7 @@ export const Actor: React.FC<{ who: CastMember; pose: Pose; t: number; id?: stri
     )
   return (
     <>
-      {look === 'studio' ? <Caricature id={id || who.name} who={who} pose={pose} t={t} k={k} /> : <Person who={w} pose={pose} t={t} k={k} />}
+      {look === 'studio' && (who as any).model ? <GlbCaricature id={id || who.name} who={who as any} pose={pose} t={t} k={k} /> : look === 'studio' ? <Caricature id={id || who.name} who={who} pose={pose} t={t} k={k} /> : <Person who={w} pose={pose} t={t} k={k} />}
       {look === 'studio' && pose.label !== undefined ? (
         <group position={[pose.pos[0], 1.0 + (pose.pos[1] < -0.2 ? -0.45 : 0), pose.pos[2]]} scale={k}>
           <Label text={pose.label} />

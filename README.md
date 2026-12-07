@@ -58,6 +58,16 @@ Accept: application/vnd.github+json
 - `prompts/engine.md`: 대본 JSON 형식(세트, 카메라, 헤드라인, 카드, 자리)
 - `lib.mjs` 의 `PROGRAMS`: 편성표(공개 시각, 쇼츠 개수)
 
+## Blender 캐릭터 모델
+
+`blender/character.py` 가 `prompts/cast.json` 의 값(머리 폭, 코, 머리 모양, 옷 색 등)으로 캐릭터를 코드로만 만들어 `public/models/<id>.glb` 로 내보내요. 입 모양 셰이프키(open·wide·round·smile·frown)와 눈 깜빡임(blink)이 들어 있어요. cast 에 `"model": "<id>"` 가 있으면 렌더러가 그 모델을 써요(`src/GlbCaricature.tsx`). 없으면 코드로 그린 캐리커처(`src/Caricature.tsx`)를 써요.
+
+```
+pip install bpy                                   # Blender 파이썬(무료)
+python3 blender/character.py bongpal --preview    # 모델 + 미리보기 그림(out/models/)
+```
+외주로 만든 모델도 부품 이름과 원점만 맞추면(파일 맨 위 설명 참고) 그대로 끼울 수 있어요.
+
 ## 로컬에서 시험하기
 
 ```
