@@ -60,7 +60,7 @@ for (const f of uniq) {
   if (f.key.endsWith('-meta')) continue
   const mode = f.key.includes('clip') ? 'clip' : f.key
   writeFileSync(join(dir, `${f.key}.json`), JSON.stringify(story(mode), null, 1))
-  meta[f.key] = { title: `시험 ${f.key}`, description: '시험용 설명입니다.', tags: ['시험'], cover: { top: '윗줄', big: '큰 글씨?', band: '빨간 띠' }, sources: [{ title: '시험 기사', outlet: '시험일보', url: 'https://example.com', date }], ...(f.key === program ? { thumbnail: { shot: 2, text: '시험 썸네일' } } : {}) }
+  meta[f.key] = { title: `시험 ${f.key}`, description: '시험용 설명입니다.', tags: ['시험'], topics: ['시험 주제'], cover: { top: '윗줄', big: '큰 글씨?', band: '빨간 띠' }, sources: [{ title: '시험 기사', outlet: '시험일보', url: 'https://example.com', date }], ...(f.key === program ? { thumbnail: { shot: 2, text: '시험 썸네일' } } : {}) }
 }
 writeFileSync(join(dir, `${program}-brief.md`), '# 시험 취재 메모\n')
 writeFileSync(join(dir, `${program}-meta.json`), JSON.stringify(meta, null, 1))

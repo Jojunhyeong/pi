@@ -89,23 +89,39 @@ function claudeCode(prompt, { tools, turns }) {
 }
 
 // 지난 방송 제목과 조회수(학습용), 최근에 다룬 주제(반복 방지)
+// 두 프로그램을 모두 본다: 토크쇼가 같은 날 아침 뉴스와 같은 주제를 또 하지 않게(2026-12-07 에 겹쳤음)
+const daysBetween = (a, b) => (Date.parse(a) - Date.parse(b)) / 86400000
 function pastNotes() {
-  const h = loadHistory().filter((x) => x.program === program).slice(-30)
+  const h = loadHistory().filter((x) => !(x.date === date && x.program === program)).slice(-40)
   if (!h.length) return '(아직 지난 방송 없음)'
-  return h.map((x) => `- ${x.date} ${x.key}: "${x.title}"${x.views !== undefined ? ` 조회수 ${x.views}(${x.viewsAge}일)` : ''}`).join('\n')
+  return h.map((x) => `- ${x.date} ${x.program === 'news' ? '아침뉴스' : '토크쇼'} ${x.key}: "${x.title}"${x.topics?.length ? ` [주제: ${x.topics.join(', ')}]` : ''}${x.views !== undefined ? ` 조회수 ${x.views}(${x.viewsAge}일)` : ''}`).join('\n')
+}
+// 바로 앞 방송(토크쇼면 같은 날 아침 뉴스, 아침 뉴스면 전날 토크쇼)과 그 전 방송에서 다룬 주제: 새 전개가 없으면 다시 다루지 않는다
+function avoidNotes() {
+  const h = loadHistory().filter((x) => !(x.date === date && x.program === program))
+  const recent = h.filter((x) => {
+    const d = daysBetween(date, x.date)
+    return d >= 0 && d <= 2 && !(program === 'news' && d === 0 && x.program === 'talk')
+  })
+  if (!recent.length) return '(없음)'
+  const seen = new Set()
+  return recent
+    .flatMap((x) => (x.topics?.length ? x.topics : [x.title]).map((t) => `- ${t} (${x.date} ${x.program === 'news' ? '아침뉴스' : '토크쇼'})`))
+    .filter((l) => !seen.has(l) && seen.add(l))
+    .join('\n')
 }
 
 const taskFor = {
   news: `## 오늘 할 일: 아침 뉴스 "애국 시사극장 아침뉴스" (${date} 아침 8시 공개)
-1. 웹 검색으로 최근 36시간의 한국 정치 뉴스를 넓게 훑고, 보수 시청자가 가장 관심 가질 소식 4~6개를 고른다. 여러 언론사를 교차 확인한다(보수·진보 매체 모두). 항목마다 사실, 숫자, 실제 발언, 출처 URL 을 ${rel(join(dir, 'news-brief.md'))} 에 정리한다. 확인 안 된 내용은 버린다.
+1. 웹 검색으로 최근 36시간의 한국 정치 뉴스를 넓게 훑고, 보수 시청자가 가장 관심 가질 소식 4~6개를 고른다. 아래 '최근에 다룬 주제'(특히 어젯밤 토크쇼)는 새 전개(새 발언·새 결정·새 숫자)가 없으면 고르지 않고, 있으면 그 새 전개만 짧게 다룬다. 여러 언론사를 교차 확인한다(보수·진보 매체 모두). 항목마다 사실, 숫자, 실제 발언, 출처 URL 을 ${rel(join(dir, 'news-brief.md'))} 에 정리한다. 확인 안 된 내용은 버린다.
 2. 롱폼 대본 ${rel(join(dir, 'news.json'))} (16:9, 6~10분, 모드 news): set 은 newsdesk, 진행 봉팔 + 미나.
    - 오프닝(인사 + 오늘 헤드라인 세 줄 예고) → 소식마다 [봉팔이 사실 전달(headline 띠) → 미나가 숫자·과거 발언 정리(card) → 둘의 주고받기로 '우파의 시선'을 세게 한 방(반어·과장·비유)] → 중간에 순덕 할머니가 한 번 끼어드는 "할머니 한 말씀" 컷 2~4개(set newsdesk 에 순덕 할머니를 세워도 된다) → "곽갑수 1분 극장" 콩트 30~60초(가상 정치인 곽갑수가 오늘 가장 웃긴 소식을 은유한 상황에서 말을 뒤집는다. set 은 street/room/shop 중 하나, 실존 인물을 흉내 내지 않는다) → "오늘의 한 줄"(가장 웃긴 펀치) → 클로징(저녁 토크쇼 예고 → 봉팔이 "구독, 좋아요, 그리고 알림 설정까지 눌러 주시면 매일 아침 8시에 찾아갑니다"처럼 구독·좋아요·알림 설정을 분명히 부탁. 마지막 7초는 화면 위쪽에 구독 띠가 자동으로 뜨니 그동안 인사 대사를 이어 간다).
 3. 쇼츠 대본 두 편 ${rel(join(dir, 'news-clip1.json'))}, ${rel(join(dir, 'news-clip2.json'))} (9:16, 40~58초, 모드 clip, captions "big"): 각각 가장 센 소식 하나. **두 쇼츠의 첫 컷은 서로 완전히 다르게** 한다(YouTube 가 쇼츠 썸네일을 첫 화면 근처에서 고르기 때문): clip1 첫 컷은 face:<id> 얼굴 클로즈업 + 놀란 표정(pose shock) + 그 소식 핵심 숫자·한마디를 담은 큰 card, clip2 첫 컷은 clip1 과 다른 캐릭터(순덕 할머니·강철·미나 중)와 다른 set(street/shop/room 중 하나)에서 시작한다. 첫 컷이 2초 안에 궁금하게 만드는 훅(기막힌 사실 한 줄이나 반어), 중간에 강철이나 순덕 할머니의 독한 펀치 한 번, 마지막 컷은 "매일 아침 8시 애국 시사극장, 구독하고 받아 보세요" 같은 구독 유도 한 줄(짧게, 3초 이내).`,
   talk: `## 오늘 할 일: 저녁 "애국 시사극장 토크쇼" (${date} 저녁 8시 공개)
-1. 웹 검색으로 최근 36시간의 한국 정치 이슈 중 논쟁이 큰 주제 2~3개를 고른다. 같은 날 아침 뉴스(${rel(join(dir, 'news-brief.md'))} 가 있으면 참고)보다 깊게 판다. 사실, 숫자, 양측 주장, 실제 발언, 출처 URL 을 ${rel(join(dir, 'talk-brief.md'))} 에 정리한다.
+1. **오늘 아침 뉴스와 다른 주제로 한다.** 아래 '최근에 다룬 주제'(오늘 아침 뉴스·어제 토크쇼)에 있는 주제는 고르지 않는다. 대신 오늘 낮(아침 뉴스가 나간 뒤)에 새로 터진 이슈, 또는 정책·법안·예산·여론조사·국회 표결처럼 찬반 토론거리가 큰 주제 2~3개를 웹 검색으로 고른다. 아침 주제에 그날 큰 새 전개(새 결정·새 폭로·새 발언)가 생긴 경우에만 그 하나를 다룰 수 있고, 그때도 그 새 전개가 중심이어야 하며 롱폼 제목·썸네일·쇼츠는 다른 주제로 한다. 사실, 숫자, 양측 주장, 실제 발언, 출처 URL 을 ${rel(join(dir, 'talk-brief.md'))} 에 정리한다.
 2. 롱폼 대본 ${rel(join(dir, 'talk.json'))} (16:9, 12~18분, 모드 talk): set 은 talkshow, 자리 1 봉팔(진행), 2 강철, 3 순덕 할머니, 4 미나.
    - 오프닝 → 주제마다 [봉팔이 쟁점 소개 → 미나가 팩트(card) → 강철이 흥분해서 비판 → 순덕 할머니가 상식으로 한 방 → 봉팔이 비꼬며 정리. 넷이 서로 받아치며 웃음이 계속 터지게] → "곽갑수의 말바꾸기 극장" 콩트 2~3분(가상 정치인 곽갑수가 같은 날 말을 세 번 바꾸는 상황극. 봉팔이나 순덕 할머니가 상대역으로 나와 곽갑수를 몰아붙이고, 곽갑수는 유행어로 버틴다. set 은 street/room/shop 중 하나, 오늘 주제를 은유하되 실존 인물을 흉내 내지 않는다) → "시청자 질문" 코너(슈퍼챗·댓글로 질문을 보내 달라는 안내) → 클로징(구독·좋아요·알림 설정을 분명히 부탁하고 내일 아침 뉴스 예고).
-3. 쇼츠 대본 ${rel(join(dir, 'talk-clip1.json'))} (9:16, 40~58초, 모드 clip, captions "big"): 토크쇼에서 가장 웃긴 순간을 쇼츠용으로 다시 쓴다. 첫 컷은 그날 아침 쇼츠들과 다른 캐릭터의 얼굴 클로즈업(face:<id>)과 큰 card 로 시작한다.`,
+3. 쇼츠 대본 ${rel(join(dir, 'talk-clip1.json'))} (9:16, 40~58초, 모드 clip, captions "big"): 토크쇼에서 가장 웃긴 순간을 쇼츠용으로 다시 쓴다(오늘 아침 쇼츠와 다른 주제). 첫 컷은 그날 아침 쇼츠들과 다른 캐릭터의 얼굴 클로즈업(face:<id>)과 큰 card 로 시작한다.`,
 }
 
 function buildPrompt() {
@@ -121,8 +137,11 @@ ${read('prompts/engine.md')}
 # 고정 출연진 cast.json (대본의 cast 에 그대로 복사한다. 필드를 바꾸지 않는다)
 ${read('prompts/cast.json')}
 
-# 지난 방송(조회수가 높았던 형식과 소재를 참고하고, 같은 주제를 반복하지 않는다)
+# 지난 방송(조회수가 높았던 형식과 소재를 참고한다)
 ${pastNotes()}
+
+# 최근에 다룬 주제(새 전개 없이 다시 다루지 않는다. 시청자는 아침·저녁을 다 본다)
+${avoidNotes()}
 
 ${taskFor[program]}
 
@@ -130,7 +149,7 @@ ${taskFor[program]}
 - 대본 JSON 의 맨 위 필드: "title", "mode": "dialogue", "look": "studio", "captions"(롱폼 "bar", 쇼츠 "big"), "show": { "name": "${P.name}", "color": "#c8102e" }, "cast", "shots".
 - 대본을 쓴 뒤 반드시 \`node validate.mjs <파일> <모드>\` 로 검사하고, 통과할 때까지 고친다. 모드: ${P.items.map((i) => `${i.key}.json → ${i.mode}`).join(', ')}.
 - 마지막으로 ${rel(join(dir, `${program}-meta.json`))} 에 이 JSON 을 쓴다:
-  { ${keys.map((k) => `"${k}": { "title": "...", "description": "영상 설명 3~5줄(사실 요약)", "tags": ["10개 안팎"], "sources": [{ "title": "기사 제목", "outlet": "언론사", "url": "https://...", "date": "YYYY-MM-DD" }], "cover": { "top": "윗줄 12자 이하", "big": "큰 노란 글씨 9자 이하${k === program ? '(두 줄이면 // 로 나눔)' : ''}", "band": "빨간 띠 14자 이하" }${k === program ? ', "thumbnail": { "shot": 썸네일 배경으로 쓸 컷 번호(얼굴 클로즈업·놀란 표정 컷) }' : ''} }`).join(', ')} }
+  { ${keys.map((k) => `"${k}": { "title": "...", "description": "영상 설명 3~5줄(사실 요약)", "tags": ["10개 안팎"], "sources": [{ "title": "기사 제목", "outlet": "언론사", "url": "https://...", "date": "YYYY-MM-DD" }], "topics": ["이 편이 다룬 주제를 사건 이름으로 짧게, 1~4개(예: 한준호 행안부 장관 후보자 학력 누락)"], "cover": { "top": "윗줄 12자 이하", "big": "큰 노란 글씨 9자 이하${k === program ? '(두 줄이면 // 로 나눔)' : ''}", "band": "빨간 띠 14자 이하" }${k === program ? ', "thumbnail": { "shot": 썸네일 배경으로 쓸 컷 번호(얼굴 클로즈업·놀란 표정 컷) }' : ''} }`).join(', ')} }
 - 모든 실존 인물 발언은 brief 에 적은 출처에 실제로 있는 문장이어야 한다. 한 번 더 확인한다.
 - 다 끝나면 만든 파일 목록과 각 검사 결과를 한 줄씩 답한다.`
 }
@@ -161,6 +180,7 @@ function checkAll() {
       const m = JSON.parse(readFileSync(mf, 'utf8'))
       for (const it of P.items) {
         if (!m[it.key]?.title) problems.push(`${rel(mf)}: ${it.key}.title 이 없음`)
+        if (!m[it.key]?.topics?.length) problems.push(`${rel(mf)}: ${it.key}.topics 가 없음(다룬 주제 1~4개)`)
         if (!m[it.key]?.cover?.big) problems.push(`${rel(mf)}: ${it.key}.cover.big 이 없음(썸네일·쇼츠 첫 화면 글씨)`)
         else if ([...m[it.key].cover.big.replace('//', '')].length > 12) problems.push(`${rel(mf)}: ${it.key}.cover.big 이 너무 김(9자 안팎)`)
         if (!Array.isArray(m[it.key]?.sources) || !m[it.key].sources.length) problems.push(`${rel(mf)}: ${it.key}.sources 가 비어 있음`)
@@ -248,7 +268,7 @@ for (const it of P.items) meta[it.key] = { ...(meta[it.key] ?? {}), ...pm[it.key
 meta.usage = { ...(meta.usage ?? {}), [program]: usage }
 writeMeta(date, meta)
 const hist = loadHistory().filter((x) => !(x.date === date && x.program === program))
-for (const it of P.items) hist.push({ date, program, key: it.key, file: rel(join(dir, `${it.key}.json`)), title: meta[it.key].title })
+for (const it of P.items) hist.push({ date, program, key: it.key, file: rel(join(dir, `${it.key}.json`)), title: meta[it.key].title, topics: meta[it.key].topics ?? [] })
 saveHistory(hist)
 
 console.log(`\n대본 완료 (${((Date.now() - t0) / 60000).toFixed(1)}분, ${usage.turns}턴${usage.cost ? `, API 환산 $${usage.cost.toFixed(2)}` : ''})`)
