@@ -1,0 +1,252 @@
+{
+ "title": "샘플",
+ "mode": "dialogue",
+ "captions": "bar",
+ "show": {
+  "name": "보수 늬우스",
+  "color": "#e03131"
+ },
+ "cast": {
+  "bongpal": {
+   "name": "봉팔",
+   "skin": "#f1c7a3",
+   "shirt": "#26344f",
+   "pants": "#1f2533",
+   "tie": "#c92a2a",
+   "hair": "#171311",
+   "hairStyle": "slick",
+   "headW": 1.0,
+   "nose": 0.15,
+   "age": "adult",
+   "voice": "Orus"
+  },
+  "mina": {
+   "name": "미나",
+   "skin": "#f5d0b5",
+   "shirt": "#9e2a3a",
+   "pants": "#2b2b33",
+   "hair": "#3a2418",
+   "hairStyle": "long",
+   "headW": 0.94,
+   "nose": 0.12,
+   "build": "slim",
+   "lip": "#c4505a",
+   "age": "adult",
+   "voice": "Kore"
+  },
+  "gangcheol": {
+   "name": "강철",
+   "skin": "#e2ad84",
+   "shirt": "#383d45",
+   "pants": "#25282d",
+   "tie": "#e03131",
+   "hair": "#2a2522",
+   "hairStyle": "short",
+   "headW": 1.12,
+   "nose": 0.19,
+   "browThick": 0.046,
+   "build": "stout",
+   "glasses": "#1a1a1a",
+   "age": "adult",
+   "voice": "Algenib"
+  },
+  "sunduk": {
+   "name": "순덕 할머니",
+   "skin": "#efc29c",
+   "shirt": "#8e3a9e",
+   "pants": "#4a3b33",
+   "outfit": "cardigan",
+   "hair": "#d4d2cf",
+   "hairStyle": "perm",
+   "headW": 1.0,
+   "nose": 0.15,
+   "age": "elder",
+   "voice": "Gacrux"
+  },
+  "gapsu": {
+   "name": "곽갑수",
+   "skin": "#f0c49c",
+   "shirt": "#6b7078",
+   "pants": "#3e4249",
+   "tie": "#f59f00",
+   "badge": "#f59f00",
+   "hair": "#1e1a17",
+   "hairStyle": "comb",
+   "headW": 1.18,
+   "nose": 0.21,
+   "build": "stout",
+   "age": "adult",
+   "voice": "Schedar"
+  }
+ },
+ "shots": [
+  {
+   "say": "안녕하십니까, 블록 보수 늬우스 봉팔입니다. 오늘 아침 소식 바로 전해드립니다.",
+   "set": "newsdesk",
+   "cam": "mid",
+   "music": "tense",
+   "speaker": "bongpal",
+   "headline": "오늘의 보수 늬우스 · 12월 8일",
+   "actors": [
+    {
+     "id": "bongpal",
+     "at": [
+      -1.6,
+      0.6
+     ],
+     "talk": true
+    },
+    {
+     "id": "mina",
+     "at": [
+      1.6,
+      0.6
+     ],
+     "face": -20
+    }
+   ]
+  },
+  {
+   "say": "첫 소식입니다. 정부가 어제 내년도 예산안 수정안을 발표했습니다.",
+   "set": "newsdesk",
+   "cam": "close:bongpal",
+   "speaker": "bongpal",
+   "headline": "정부, 내년도 예산 수정안 발표",
+   "actors": [
+    {
+     "id": "bongpal",
+     "at": [
+      -1.6,
+      0.6
+     ],
+     "talk": true
+    },
+    {
+     "id": "mina",
+     "at": [
+      1.6,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "say": "작년에는 반대한다고 하셨던 바로 그 항목이 이번엔 들어갔네요.",
+   "set": "newsdesk",
+   "cam": "close:mina",
+   "speaker": "mina",
+   "card": "작년: \"절대 반대\" → 올해: \"꼭 필요\"",
+   "actors": [
+    {
+     "id": "bongpal",
+     "at": [
+      -1.6,
+      0.6
+     ]
+    },
+    {
+     "id": "mina",
+     "at": [
+      1.6,
+      0.6
+     ],
+     "talk": true,
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "say": "자, 저녁 토크쇼에서 더 자세히 따져보겠습니다. 강철 논객 나오셨죠?",
+   "set": "talkshow",
+   "cam": "wide",
+   "speaker": "bongpal",
+   "actors": [
+    {
+     "id": "bongpal",
+     "at": [
+      -3.6,
+      0.8
+     ],
+     "face": 60,
+     "sit": true,
+     "talk": true
+    },
+    {
+     "id": "gangcheol",
+     "at": [
+      -1.2,
+      -0.4
+     ],
+     "face": 20,
+     "sit": true
+    },
+    {
+     "id": "sunduk",
+     "at": [
+      1.2,
+      -0.4
+     ],
+     "face": -20,
+     "sit": true,
+     "mood": "happy"
+    },
+    {
+     "id": "gapsu",
+     "at": [
+      3.6,
+      0.8
+     ],
+     "face": -60,
+     "sit": true
+    }
+   ]
+  },
+  {
+   "say": "아니 이게 말이 됩니까! 숫자를 보세요, 숫자를!",
+   "set": "talkshow",
+   "cam": "close:gangcheol",
+   "speaker": "gangcheol",
+   "actors": [
+    {
+     "id": "bongpal",
+     "at": [
+      -3.6,
+      0.8
+     ],
+     "face": 60,
+     "sit": true
+    },
+    {
+     "id": "gangcheol",
+     "at": [
+      -1.2,
+      -0.4
+     ],
+     "face": 20,
+     "sit": true,
+     "pose": "angry",
+     "talk": true
+    },
+    {
+     "id": "sunduk",
+     "at": [
+      1.2,
+      -0.4
+     ],
+     "face": -20,
+     "sit": true
+    },
+    {
+     "id": "gapsu",
+     "at": [
+      3.6,
+      0.8
+     ],
+     "face": -60,
+     "sit": true
+    }
+   ]
+  }
+ ],
+ "look": "studio"
+}

@@ -1,0 +1,169 @@
+// 대본 쓰기: Claude Code(맥스 구독)가 웹 검색으로 뉴스를 모으고, 대본 JSON 과 제목·설명을 쓴다.
+//   node write.mjs --program news            내일 아침 뉴스(밤 9시 이후면 다음 날 방송분)
+//   node write.mjs --program talk            오늘 저녁 토크쇼
+//   node write.mjs --program news --date 2026-12-08
+// 결과: stories/<날짜>/<key>.json (편성표 PROGRAMS 의 항목마다), <program>-brief.md(취재 메모·출처), meta.json
+//
+// 인증: CLAUDE_CODE_OAUTH_TOKEN(맥스 구독, `claude setup-token` 으로 발급) 또는 ANTHROPIC_API_KEY.
+// 환경변수: CLAUDE_BIN(기본 claude), CLAUDE_MODEL(기본 opus), WRITE_TURNS(기본 80)
+import { spawnSync } from 'node:child_process'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { validate } from './validate.mjs'
+import { CAST, PROGRAMS, ROOT, loadHistory, readMeta, saveHistory, showDate, storyDir, writeMeta } from './lib.mjs'
+
+const args = process.argv.slice(2)
+const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d)
+const program = opt('--program', 'news')
+if (!PROGRAMS[program]) {
+  console.log(`--program 은 ${Object.keys(PROGRAMS).join('|')}`)
+  process.exit(1)
+}
+const date = showDate(program, opt('--date', ''))
+const dir = storyDir(date)
+mkdirSync(dir, { recursive: true })
+const P = PROGRAMS[program]
+const rel = (f) => relative(ROOT, f)
+
+const read = (f) => readFileSync(join(ROOT, f), 'utf8')
+const usage = { cost: 0, turns: 0 }
+
+// Claude Code 를 비대화형(-p)으로 부른다. 프롬프트는 표준입력으로, 허용 도구는 맨 뒤에.
+function claudeCode(prompt, { tools, turns }) {
+  const bin = process.env.CLAUDE_BIN || 'claude'
+  const cmd = [
+    '-p',
+    '--output-format', 'json',
+    '--model', process.env.CLAUDE_MODEL || 'opus',
+    '--max-turns', String(turns),
+    '--allowedTools', ...tools,
+  ]
+  const r = spawnSync(bin, cmd, { cwd: ROOT, input: prompt, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 50 * 60_000 })
+  if (r.error) throw new Error(`Claude Code 를 실행하지 못함(${bin}): ${r.error.message}`)
+  let j = null
+  try {
+    j = JSON.parse(r.stdout.trim().split('\n').filter(Boolean).pop() ?? '{}')
+  } catch {
+    throw new Error(`Claude Code 답을 읽지 못함(종료 코드 ${r.status}): ${(r.stdout || r.stderr).slice(0, 600)}`)
+  }
+  usage.cost += j.total_cost_usd ?? 0
+  usage.turns += j.num_turns ?? 0
+  if (j.is_error) throw new Error(`Claude Code 오류(${j.subtype ?? ''}): ${String(j.result ?? '').slice(0, 600)}`)
+  return String(j.result ?? '')
+}
+
+// 지난 방송 제목과 조회수(학습용), 최근에 다룬 주제(반복 방지)
+function pastNotes() {
+  const h = loadHistory().filter((x) => x.program === program).slice(-30)
+  if (!h.length) return '(아직 지난 방송 없음)'
+  return h.map((x) => `- ${x.date} ${x.key}: "${x.title}"${x.views !== undefined ? ` 조회수 ${x.views}(${x.viewsAge}일)` : ''}`).join('\n')
+}
+
+const taskFor = {
+  news: `## 오늘 할 일: 아침 뉴스 "보수 늬우스" (${date} 아침 8시 공개)
+1. 웹 검색으로 최근 36시간의 한국 정치 뉴스를 넓게 훑고, 보수 시청자가 가장 관심 가질 소식 4~6개를 고른다. 여러 언론사를 교차 확인한다(보수·진보 매체 모두). 항목마다 사실, 숫자, 실제 발언, 출처 URL 을 ${rel(join(dir, 'news-brief.md'))} 에 정리한다. 확인 안 된 내용은 버린다.
+2. 롱폼 대본 ${rel(join(dir, 'news.json'))} (16:9, 6~10분, 모드 news): set 은 newsdesk, 진행 봉팔 + 미나.
+   - 오프닝(인사 + 오늘 헤드라인 세 줄 예고) → 소식마다 [봉팔이 사실 전달(headline 띠) → 미나가 숫자·과거 발언 정리(card) → 둘의 짧은 주고받기로 '우파의 시선' 한마디] → "오늘의 한 줄"(가장 웃긴 펀치) → 클로징(저녁 토크쇼 예고, 구독·좋아요 한마디).
+3. 쇼츠 대본 두 편 ${rel(join(dir, 'news-clip1.json'))}, ${rel(join(dir, 'news-clip2.json'))} (9:16, 40~58초, 모드 clip, captions "big"): 각각 가장 센 소식 하나. 첫 컷이 2초 안에 궁금하게 만드는 훅, 마지막 컷은 "자세한 건 아침 뉴스에서" 같은 한 줄.`,
+  talk: `## 오늘 할 일: 저녁 "블록 토크쇼" (${date} 저녁 8시 공개)
+1. 웹 검색으로 최근 36시간의 한국 정치 이슈 중 논쟁이 큰 주제 2~3개를 고른다. 같은 날 아침 뉴스(${rel(join(dir, 'news-brief.md'))} 가 있으면 참고)보다 깊게 판다. 사실, 숫자, 양측 주장, 실제 발언, 출처 URL 을 ${rel(join(dir, 'talk-brief.md'))} 에 정리한다.
+2. 롱폼 대본 ${rel(join(dir, 'talk.json'))} (16:9, 12~18분, 모드 talk): set 은 talkshow, 자리 1 봉팔(진행), 2 강철, 3 순덕 할머니, 4 미나.
+   - 오프닝 → 주제마다 [봉팔이 쟁점 소개 → 미나가 팩트(card) → 강철이 흥분해서 비판 → 순덕 할머니가 상식으로 한 방 → 봉팔이 정리] → "곽갑수의 말바꾸기 극장" 콩트 1~2분(가상 정치인 곽갑수가 같은 날 말을 세 번 바꾸는 상황극. set 은 street/room/shop 중 하나, 오늘 주제를 은유하되 실존 인물을 흉내 내지 않는다) → "시청자 질문" 코너(슈퍼챗·댓글로 질문을 보내 달라는 안내) → 클로징.
+3. 쇼츠 대본 ${rel(join(dir, 'talk-clip1.json'))} (9:16, 40~58초, 모드 clip, captions "big"): 토크쇼에서 가장 웃긴 순간을 쇼츠용으로 다시 쓴다.`,
+}
+
+function buildPrompt() {
+  const keys = P.items.map((i) => i.key)
+  return `너는 유튜브 채널 "블록 보수 늬우스"의 작가다. 아래 바이블과 엔진 설명을 지켜 오늘 방송 대본을 파일로 만든다.
+
+# 채널 바이블
+${read('prompts/bible.md')}
+
+# 화면 엔진
+${read('prompts/engine.md')}
+
+# 고정 출연진 cast.json (대본의 cast 에 그대로 복사한다. 필드를 바꾸지 않는다)
+${read('prompts/cast.json')}
+
+# 지난 방송(조회수가 높았던 형식과 소재를 참고하고, 같은 주제를 반복하지 않는다)
+${pastNotes()}
+
+${taskFor[program]}
+
+## 형식 규칙
+- 대본 JSON 의 맨 위 필드: "title", "mode": "dialogue", "look": "studio", "captions"(롱폼 "bar", 쇼츠 "big"), "show": { "name": "${P.name}", "color": "#e03131" }, "cast", "shots".
+- 대본을 쓴 뒤 반드시 \`node validate.mjs <파일> <모드>\` 로 검사하고, 통과할 때까지 고친다. 모드: ${P.items.map((i) => `${i.key}.json → ${i.mode}`).join(', ')}.
+- 마지막으로 ${rel(join(dir, `${program}-meta.json`))} 에 이 JSON 을 쓴다:
+  { ${keys.map((k) => `"${k}": { "title": "...", "description": "영상 설명 3~5줄(사실 요약)", "tags": ["10개 안팎"], "sources": [{ "title": "기사 제목", "outlet": "언론사", "url": "https://...", "date": "YYYY-MM-DD" }]${k === program ? ', "thumbnail": { "shot": 썸네일로 쓸 컷 번호, "text": "썸네일 글씨 14자 이하" }' : ''} }`).join(', ')} }
+- 모든 실존 인물 발언은 brief 에 적은 출처에 실제로 있는 문장이어야 한다. 한 번 더 확인한다.
+- 다 끝나면 만든 파일 목록과 각 검사 결과를 한 줄씩 답한다.`
+}
+
+function checkAll() {
+  const problems = []
+  for (const it of P.items) {
+    const f = join(dir, `${it.key}.json`)
+    if (!existsSync(f)) {
+      problems.push(`${rel(f)} 가 없음`)
+      continue
+    }
+    let story
+    try {
+      story = JSON.parse(readFileSync(f, 'utf8'))
+    } catch (e) {
+      problems.push(`${rel(f)} JSON 오류: ${e.message}`)
+      continue
+    }
+    const errs = validate(story, it.mode)
+    if (story.look !== 'studio') errs.push('look 은 "studio"')
+    if (errs.length) problems.push(`${rel(f)} (${it.mode}):\n${errs.slice(0, 25).map((e) => `  - ${e}`).join('\n')}`)
+  }
+  const mf = join(dir, `${program}-meta.json`)
+  if (!existsSync(mf)) problems.push(`${rel(mf)} 가 없음`)
+  else {
+    try {
+      const m = JSON.parse(readFileSync(mf, 'utf8'))
+      for (const it of P.items) {
+        if (!m[it.key]?.title) problems.push(`${rel(mf)}: ${it.key}.title 이 없음`)
+        if (!Array.isArray(m[it.key]?.sources) || !m[it.key].sources.length) problems.push(`${rel(mf)}: ${it.key}.sources 가 비어 있음`)
+      }
+    } catch (e) {
+      problems.push(`${rel(mf)} JSON 오류: ${e.message}`)
+    }
+  }
+  return problems
+}
+
+const TOOLS_FULL = ['WebSearch', 'WebFetch', 'Read', 'Write', 'Edit', 'Glob', 'Bash(node validate.mjs:*)']
+const TOOLS_FIX = ['Read', 'Write', 'Edit', 'Bash(node validate.mjs:*)']
+
+console.log(`${P.name} ${date} 대본 쓰기`)
+const t0 = Date.now()
+const answer = claudeCode(buildPrompt(), { tools: TOOLS_FULL, turns: Number(process.env.WRITE_TURNS ?? 80) })
+console.log(answer.slice(0, 1500))
+let problems = checkAll()
+for (let round = 1; problems.length && round <= 2; round++) {
+  console.log(`\n고칠 곳(${round}차):\n${problems.join('\n')}`)
+  claudeCode(
+    `블록 보수 늬우스 대본 파일에 아래 문제가 있다. 파일을 직접 고치고 \`node validate.mjs <파일> <모드>\` 로 다시 검사해 모두 통과시켜라. 내용(사실·출처)은 바꾸지 말고 형식만 맞춘다. 엔진 설명은 prompts/engine.md, 출연진은 prompts/cast.json.\n\n${problems.join('\n')}`,
+    { tools: TOOLS_FIX, turns: 40 },
+  )
+  problems = checkAll()
+}
+if (problems.length) {
+  console.log(`\n대본 검사를 통과하지 못함:\n${problems.join('\n')}`)
+  process.exit(1)
+}
+
+// meta.json 에 합치고 기록을 남긴다
+const pm = JSON.parse(readFileSync(join(dir, `${program}-meta.json`), 'utf8'))
+const meta = readMeta(date)
+for (const it of P.items) meta[it.key] = { ...(meta[it.key] ?? {}), ...pm[it.key], program, publish: it.publish, comp: it.comp }
+meta.usage = { ...(meta.usage ?? {}), [program]: usage }
+writeMeta(date, meta)
+const hist = loadHistory().filter((x) => !(x.date === date && x.program === program))
+for (const it of P.items) hist.push({ date, program, key: it.key, file: rel(join(dir, `${it.key}.json`)), title: meta[it.key].title })
+saveHistory(hist)
+
+console.log(`\n대본 완료 (${((Date.now() - t0) / 60000).toFixed(1)}분, ${usage.turns}턴${usage.cost ? `, API 환산 $${usage.cost.toFixed(2)}` : ''})`)
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `date=${date}\nprogram=${program}\n`)

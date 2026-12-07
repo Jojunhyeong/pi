@@ -1,0 +1,169 @@
+name: show
+
+# 하루 두 번: 밤에 "내일 아침 뉴스" 대본, 낮에 "오늘 저녁 토크쇼" 대본을 쓴다.
+#   1) write  : Claude Code(맥스 구독)가 웹 검색 → 대본·제목·출처 작성 → 실행 요약에 대본을 펼쳐 둔다
+#   2) make   : environment "review" 승인을 기다린다(휴대폰 GitHub 앱에서 Review deployments → Approve)
+#               승인되면 음성(Google TTS) → 렌더 → 비공개 업로드 + 공개 예약(뉴스 08:00, 토크쇼 20:00 등)
+# GitHub 예약 실행은 몇 시간씩 늦을 수 있다. 정시에 돌리려면 README 의 "외부 크론" 대로 workflow_dispatch 를 부른다.
+on:
+  schedule:
+    - cron: '17 13 * * *' # 한국 22:17 → 다음 날 아침 뉴스
+    - cron: '47 4 * * *'  # 한국 13:47 → 오늘 저녁 토크쇼
+  workflow_dispatch:
+    inputs:
+      program:
+        description: '프로그램'
+        type: choice
+        options: ['news', 'talk']
+        default: 'news'
+      date:
+        description: '방송 날짜(비우면 자동: 뉴스는 밤 9시 이후면 다음 날)'
+        type: string
+        default: ''
+      skip_write:
+        description: '대본 쓰기 건너뛰기(저장소에 이미 있는 대본으로 렌더)'
+        type: boolean
+        default: false
+      no_upload:
+        description: '업로드하지 않고 렌더까지만(영상은 Artifacts 에 1일 보관)'
+        type: boolean
+        default: false
+      private_only:
+        description: '예약 없이 비공개로만 올리기'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: show-${{ inputs.program || github.event.schedule }}
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      program: ${{ steps.pick.outputs.program }}
+      date: ${{ steps.done.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pick
+        name: 프로그램 정하기
+        run: |
+          P="${{ inputs.program }}"
+          if [ -z "$P" ]; then
+            if [ "${{ github.event.schedule }}" = "47 4 * * *" ]; then P=talk; else P=news; fi
+          fi
+          echo "program=$P" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Claude Code 설치
+        if: ${{ !inputs.skip_write }}
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: 대본 쓰기
+        if: ${{ !inputs.skip_write }}
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'opus' }}
+        run: |
+          ARGS="--program ${{ steps.pick.outputs.program }}"
+          if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
+          node write.mjs $ARGS
+
+      - id: done
+        name: 방송 날짜 확인
+        run: |
+          D="${{ inputs.date }}"
+          if [ -z "$D" ]; then D=$(node -e "import('./lib.mjs').then(m=>console.log(m.showDate('${{ steps.pick.outputs.program }}','')))"); fi
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+
+      - name: 검토용 대본 요약
+        run: node tools/summary.mjs ${{ steps.done.outputs.date }} ${{ steps.pick.outputs.program }} >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 대본 넘기기
+        uses: actions/upload-artifact@v4
+        with:
+          name: scripts
+          path: |
+            stories/${{ steps.done.outputs.date }}/
+            stories/history.json
+          retention-days: 3
+
+  make:
+    needs: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: review # Settings → Environments → review → Required reviewers 에 본인을 넣으면 승인 대기
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 대본 받기
+        uses: actions/download-artifact@v4
+        with:
+          name: scripts
+          path: stories
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 글꼴·ffmpeg 설치
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+
+      - name: 패키지 설치
+        run: |
+          npm ci
+          npx remotion browser ensure
+
+      - name: 음성·렌더·업로드
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TTS: google
+          CONCURRENCY: '4'
+          LONG_RES: ${{ vars.LONG_RES || '720' }}
+        run: |
+          ARGS="--program ${{ needs.write.outputs.program }} --date ${{ needs.write.outputs.date }}"
+          if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
+          if [ "${{ inputs.private_only }}" = "true" ]; then ARGS="$ARGS --private"; fi
+          node run.mjs $ARGS
+
+      # 업로드한 영상은 공개 전까지 비공개라 여기 남기지 않는다(공개 저장소의 Artifacts 는 누구나 받을 수 있다)
+      - name: 시험 렌더 보관(업로드 안 할 때만, 1일)
+        if: ${{ always() && inputs.no_upload }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: 기록 저장
+        if: always()
+        run: |
+          set -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stories
+          git diff --cached --quiet && exit 0
+          git commit -q -m "${{ needs.write.outputs.program }}: ${{ needs.write.outputs.date }}"
+          for i in 1 2 3 4; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "기록을 저장소에 올리지 못함"
+          exit 1

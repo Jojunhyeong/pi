@@ -1,0 +1,7 @@
+{
+  "bongpal": { "name": "봉팔", "skin": "#f1c7a3", "shirt": "#26344f", "pants": "#1f2533", "tie": "#c92a2a", "hair": "#171311", "hairStyle": "slick", "headW": 1.0, "nose": 0.15, "age": "adult", "voice": "Orus" },
+  "mina": { "name": "미나", "skin": "#f5d0b5", "shirt": "#9e2a3a", "pants": "#2b2b33", "hair": "#3a2418", "hairStyle": "long", "headW": 0.94, "nose": 0.12, "build": "slim", "lip": "#c4505a", "age": "adult", "voice": "Kore" },
+  "gangcheol": { "name": "강철", "skin": "#e2ad84", "shirt": "#383d45", "pants": "#25282d", "tie": "#e03131", "hair": "#2a2522", "hairStyle": "short", "headW": 1.12, "nose": 0.19, "browThick": 0.046, "build": "stout", "glasses": "#1a1a1a", "age": "adult", "voice": "Algenib" },
+  "sunduk": { "name": "순덕 할머니", "skin": "#efc29c", "shirt": "#8e3a9e", "pants": "#4a3b33", "outfit": "cardigan", "hair": "#d4d2cf", "hairStyle": "perm", "headW": 1.0, "nose": 0.15, "age": "elder", "voice": "Gacrux" },
+  "gapsu": { "name": "곽갑수", "skin": "#f0c49c", "shirt": "#6b7078", "pants": "#3e4249", "tie": "#f59f00", "badge": "#f59f00", "hair": "#1e1a17", "hairStyle": "comb", "headW": 1.18, "nose": 0.21, "build": "stout", "age": "adult", "voice": "Schedar" }
+}

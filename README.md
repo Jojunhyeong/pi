@@ -1,0 +1,79 @@
+# 블록 보수 늬우스
+
+보수 성향 시사 풍자 채널을 자동으로 만드는 레포예요. 가상의 캐리커처 출연진(봉팔·미나·강철·순덕 할머니·곽갑수)이 매일 아침 뉴스와 저녁 토크쇼를 진행해요.
+
+- **아침 8시** 「보수 늬우스」 롱폼(6~10분) + 쇼츠 2편(8:30, 12:00)
+- **저녁 8시** 「블록 토크쇼」 롱폼(12~18분) + 쇼츠 1편(22:00)
+
+## 흐름
+
+1. **`write.mjs`**: Claude Code(맥스 구독)가 웹 검색으로 최근 36시간 정치 뉴스를 모아요. 취재 메모와 출처(`stories/<날짜>/<program>-brief.md`), 대본 JSON, 제목·설명·출처(meta)를 쓰고, `validate.mjs` 를 통과할 때까지 스스로 고쳐요.
+2. **승인**: GitHub Actions 실행 요약에 대본이 펼쳐져요. 휴대폰 GitHub 앱에서 읽고 **Review deployments → Approve** 를 누르면 다음 단계로 넘어가요.
+3. **`run.mjs`**: Google TTS(캐릭터별 Chirp 3 HD 한국어 목소리)로 음성을 만들고, Remotion + Three.js 로 렌더링해요. 그다음 **비공개 업로드 + 공개 예약**을 하고, 롱폼은 썸네일도 올려요.
+4. `.github/workflows/show.yml`: 한국 시각 22:17에 다음 날 아침 뉴스, 13:47에 그날 저녁 토크쇼를 만들어요.
+
+화면 엔진은 [blocky-shorts](https://github.com/Jojunhyeong/blocky-shorts) 를 바탕으로 이렇게 바꿨어요:
+- **화풍 `look: "studio"`**: 캐리커처 배우(`src/Caricature.tsx`), 매끈한 세트, 실내 반사광
+- **세트**: 뉴스 스튜디오(`newsdesk`), 토크쇼(`talkshow`)
+- **대화 모드**: 컷마다 말하는 사람이 대사 전체를 자기 목소리로 읽어요
+- **화면 요소**: 헤드라인 띠, 인용 카드, 아래 띠 자막, 프로그램 이름표, AI 생성 표시
+
+## 처음 설정 (한 번만)
+
+### 1. Secrets (Settings → Secrets and variables → Actions → Secrets)
+| 이름 | 값 |
+|---|---|
+| `CLAUDE_CODE_OAUTH_TOKEN` | 내 컴퓨터에서 `claude setup-token` 을 실행해 나온 토큰(맥스 구독으로 대본 작성) |
+| `GOOGLE_TTS_API_KEY` | Google Cloud TTS API 키(블록 쇼츠와 같은 키를 써도 돼요) |
+| `YT_CLIENT_ID` / `YT_CLIENT_SECRET` | OAuth 클라이언트(데스크톱 앱) |
+| `YT_REFRESH_TOKEN` | `node tools/yt-auth.mjs` 로 받은 토큰. **반드시 정치 채널 계정으로 로그인해서** 받으세요 |
+
+선택 Variables: `CLAUDE_MODEL`(기본 `opus`), `LONG_RES`(롱폼 세로 해상도, 기본 `720`. 렌더 시간이 남으면 `1080`).
+
+### 2. 승인 단계 만들기
+Settings → Environments → **New environment** 에서 이름을 `review` 로 만들고 → **Required reviewers** 에 본인을 넣어요. 이렇게 하면 대본을 쓴 뒤 렌더링 전에 멈추고 알림이 와요.
+
+### 3. 정시 실행 (권장)
+GitHub 예약 실행은 몇 시간씩 늦을 수 있어요(블록 쇼츠에서 19:00 예약이 03:35에 돈 적이 있어요). [cron-job.org](https://cron-job.org) 같은 외부 크론에서 아래 요청을 보내면 거의 정시에 시작돼요.
+
+```
+POST https://api.github.com/repos/Jojunhyeong/pi/actions/workflows/show.yml/dispatches
+Authorization: Bearer <fine-grained 토큰: 이 레포만, Actions 읽기·쓰기>
+Accept: application/vnd.github+json
+
+{"ref":"main","inputs":{"program":"news"}}     ← 매일 22:00 (한국)
+{"ref":"main","inputs":{"program":"talk"}}     ← 매일 13:30 (한국)
+```
+외부 크론을 쓰면 `show.yml` 의 `schedule` 두 줄은 지워도 돼요(같은 날 두 번 돌아도 이미 올린 편은 건너뛰어요).
+
+## 손으로 할 일
+
+- **토크쇼 프리미어**: 유튜브 API 로는 "최초 공개" 지정이 안 돼서, 업로드된 토크쇼를 유튜브 스튜디오에서 **최초 공개로 설정** 해야 해요(1분). 그래야 공개 시각에 실시간 채팅과 슈퍼챗이 열려요.
+- **YouTube API 심사**: 심사 전에는 API로 올린 영상이 비공개로 묶여요. Google 에 감사(audit)를 신청하고, 그 전까지는 스튜디오에서 공개로 직접 바꿔요.
+
+## 채널 바꾸기
+
+- `prompts/bible.md`: 채널 성격, 출연진 역할, **법적으로 지켜야 할 규칙**(실제 보도만, 실존 인물은 언급만, 의혹은 의혹으로, 상대측 입장 한 줄 소개 등)
+- `prompts/cast.json`: 출연진 외모와 목소리. 캐리커처 필드는 `headW`(머리 폭), `nose`(코 크기), `build`(slim|stout), `hairStyle`(short|slick|comb|long|perm|none), `tie`, `glasses`, `outfit`(suit|cardigan), `badge`, `mustache` 예요.
+- `prompts/engine.md`: 대본 JSON 형식(세트, 카메라, 헤드라인, 카드, 자리)
+- `lib.mjs` 의 `PROGRAMS`: 편성표(공개 시각, 쇼츠 개수)
+
+## 로컬에서 시험하기
+
+```
+npm ci
+# 키 없이 대본 파이프라인 시험(가짜 Claude 가 형식만 맞는 대본을 씀)
+CLAUDE_BIN=tools/fake-claude.mjs node write.mjs --program news --date 2099-01-01
+node tools/summary.mjs 2099-01-01 news
+# 소리 없이 화면만 확인(스틸 몇 장)
+TTS=silent node make.mjs stories/sample/news-sample.json --long --stills 1,3,4,5
+# 렌더까지(업로드 안 함)
+TTS=silent node run.mjs --program news --date 2099-01-01 --no-upload
+```
+- 크롬은 headless 셸만 써야 해요. 일반 크롬은 프레임이 깨져요(위쪽 검은 띠, 화면 반복). `CHROME` 을 비우면 Remotion 이 headless 셸을 내려받아요.
+- 렌더 속도: 720p 기준 GitHub 4코어 서버에서 대략 영상 1분에 6~10분이 걸려요. 롱폼이 길어지면 `LONG_RES=720` 을 유지하세요.
+
+## 공개 레포 주의
+
+- 실행 요약(대본)과 Artifacts 는 누구나 볼 수 있어요. 대본은 공개 몇 시간 전에 보일 수 있고, 영상 파일은 올리지 않아요(시험 렌더 제외).
+- 토큰과 키는 Secrets 에만 넣고, 워크플로는 예약 실행과 수동 실행으로만 돌아요(외부 PR 로는 실행되지 않아요).
