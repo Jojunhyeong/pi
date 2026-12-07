@@ -22,5 +22,19 @@
     "file": "stories/2026-12-08/news-clip2.json",
     "title": "여당 전 대표가 자기 당에 '무' 자 7번? 정청래 회견 정리",
     "videoId": "lLxim1zo6dI"
+  },
+  {
+    "date": "2026-12-07",
+    "program": "talk",
+    "key": "talk",
+    "file": "stories/2026-12-07/talk.json",
+    "title": "IQ 163→150대→154? 장관 후보자 숫자 3단 변신에 여당 전 대표 \"무능\" 자폭까지"
+  },
+  {
+    "date": "2026-12-07",
+    "program": "talk",
+    "key": "talk-clip1",
+    "file": "stories/2026-12-07/talk-clip1.json",
+    "title": "입주 인사가 \"생존하셨습니다\"? 장동혁 \"대출 총량규제는 전혀 법률적 근거가 없다\""
   }
 ]
