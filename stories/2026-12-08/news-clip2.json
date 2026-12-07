@@ -1,0 +1,24 @@
+{
+ "title": "여당 전 대표가 자기 당에 '무' 자 7번? 정청래 회견 정리",
+ "mode": "dialogue",
+ "look": "studio",
+ "captions": "big",
+ "show": { "name": "애국 시사극장", "color": "#c8102e" },
+ "cast": {
+  "bongpal": { "name": "봉팔", "skin": "#eab48b", "noseC": "#de9576", "lip": "#a85a4c", "shirt": "#1f5f5b", "pants": "#1d2a2a", "tie": "#e2412b", "hair": "#14100d", "hairStyle": "slick", "headW": 0.96, "nose": 0.13, "browT": 0.05, "glasses": "#1b1814", "age": "adult", "voice": "Orus" },
+  "mina": { "name": "미나", "skin": "#f3c9a5", "noseC": "#eaa98a", "lip": "#c4505a", "shirt": "#9e2a3a", "pants": "#2b2b33", "hair": "#3a2418", "hairStyle": "long", "headW": 0.92, "nose": 0.12, "browT": 0.045, "build": "slim", "age": "adult", "voice": "Kore" }
+ },
+ "shots": [
+  { "say": "여당 전직 대표가 자기 당에 무 자를 일곱 번 날렸습니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "face:bongpal", "music": "tense", "sfx": "ding", "card": "'무' 자로 시작하는 말: 7번", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0, "mood": "shock" }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "정청래 전 민주당 대표가 그제 국회 기자회견에서 한 말입니다.", "speaker": "mina", "set": "newsdesk", "cam": "close:mina", "headline": "정청래 \"무책임·무능·무기력\"", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "\"최근의 민주당은 무책임하고 무능하고 무기력에 빠져 있다.\"", "speaker": "mina", "set": "newsdesk", "cam": "face:mina", "card": "정청래 \"최근의 민주당은 무책임하고 무능하고 무기력에 빠져 있다\"", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "\"무결정·무결단·무단결의 무능한 정당이 돼버렸다.\"", "speaker": "mina", "set": "newsdesk", "cam": "close:mina", "card": "정청래 \"무결정·무결단·무단결의 무능한 정당이 돼버렸다\"", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "야당 대변인 논평인 줄 알았습니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "close:bongpal", "sfx": "boing", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 20 }, { "id": "mina", "at": [1.6, 0.6], "face": -20, "pose": "laugh" }] },
+  { "say": "최민희 최고위원이 당원자격정지 2년 중징계를 받은 뒤 열린 회견입니다.", "speaker": "mina", "set": "newsdesk", "cam": "mid", "card": "최민희 최고위원 징계: 당원자격정지 2년", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "김민석 대표는 맞대응 대신 엑스에 이렇게 썼습니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "close:bongpal", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "\"이재명 정부 성공과 당의 단결이 대원칙.\"", "speaker": "mina", "set": "newsdesk", "cam": "face:mina", "card": "김민석 \"이재명 정부 성공과 당의 단결이 대원칙\"", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "그런데 회견 다음 날이 바로 대통령과 4선 의원들의 청와대 만찬이었습니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "close:bongpal", "sfx": "ding", "card": "12월 6일 기자회견 → 12월 7일 청와대 만찬", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "밥상 차리기 전날, 상다리부터 흔든 셈이죠.", "speaker": "bongpal", "set": "newsdesk", "cam": "face:bongpal", "sfx": "boing", "punch": true, "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20, "pose": "laugh", "mood": "happy" }] },
+  { "say": "자세한 건 오늘 애국 시사극장 아침뉴스에서 확인하세요.", "speaker": "mina", "set": "newsdesk", "cam": "mid", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0, "pose": "wave", "mood": "happy" }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] }
+ ]
+}

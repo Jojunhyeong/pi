@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "date": "2026-12-08",
+    "program": "news",
+    "key": "news",
+    "file": "stories/2026-12-08/news.json",
+    "title": "IQ 163이 154로? 장관 후보자 사과·여당 전 대표 '무능' 직격 정리"
+  },
+  {
+    "date": "2026-12-08",
+    "program": "news",
+    "key": "news-clip1",
+    "file": "stories/2026-12-08/news-clip1.json",
+    "title": "IQ 163이 154로? 행안부 장관 후보자 학력 누락 사과 정리"
+  },
+  {
+    "date": "2026-12-08",
+    "program": "news",
+    "key": "news-clip2",
+    "file": "stories/2026-12-08/news-clip2.json",
+    "title": "여당 전 대표가 자기 당에 '무' 자 7번? 정청래 회견 정리"
+  }
+]
