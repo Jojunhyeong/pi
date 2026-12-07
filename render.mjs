@@ -10,7 +10,8 @@ import { execFileSync } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { browserExecutable, buildTimeline, chromiumOptions, serveUrl } from './make.mjs'
-import { PROGRAMS, ROOT, showDate, storyDir } from './lib.mjs'
+import { PROGRAMS, readMeta, ROOT, showDate, storyDir } from './lib.mjs'
+import { endCard, shortCover } from './tools/cover.mjs'
 
 const args = process.argv.slice(2)
 const cmd = args[0]
@@ -90,7 +91,12 @@ if (cmd === 'plan') {
     const video = join(OUT, `${date}-${it.key}.video.mp4`)
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', video])
     const output = join(OUT, `${date}-${it.key}.mp4`)
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', output])
+    // 덧씌우기: 쇼츠는 첫 3초 훅 글씨(넘기지 않게), 롱폼은 마지막 7초 구독·좋아요·알림 띠
+    const cover = readMeta(date)[it.key]?.cover
+    const width = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', video]).toString().trim())
+    const vf = it.comp === 'long' ? endCard(tl.total, it.key, width) : shortCover(cover, it.key, 'lt(t,3)')
+    const vcodec = vf ? ['-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p'] : ['-c:v', 'copy']
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', ...vcodec, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', output])
     console.log(`${output} (${parts.length}조각, ${(tl.total / 60).toFixed(1)}분)`)
   }
 } else {
