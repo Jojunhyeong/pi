@@ -25,6 +25,7 @@ const dir = storyDir(date)
 const upload = !args.includes('--no-upload')
 const privateOnly = args.includes('--private')
 const publicNow = args.includes('--publish-now')
+const prebuilt = args.includes('--prebuilt') // render.mjs 로 나눠 렌더한 결과(out/<날짜>-<key>.mp4)를 그대로 올린다
 const FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 
 const FOOTER = `
@@ -104,10 +105,19 @@ for (const [k, it] of P.items.entries()) {
   }
   try {
     const long = it.comp === 'long'
-    console.log(`${it.key} 음성·렌더`)
-    const tl = await buildTimeline(JSON.parse(readFileSync(file, 'utf8')))
-    console.log(`  길이 ${(tl.total / 60).toFixed(1)}분`)
-    const mp4 = await renderTimeline(tl, { long, output: join(ROOT, 'out', `${date}-${it.key}.mp4`) })
+    let tl, mp4
+    if (prebuilt) {
+      mp4 = join(ROOT, 'out', `${date}-${it.key}.mp4`)
+      const tf = join(ROOT, 'out', `${date}-${it.key}.timeline.json`)
+      if (!existsSync(mp4) || !existsSync(tf)) throw new Error(`나눠 렌더한 결과가 없음: ${mp4}`)
+      tl = JSON.parse(readFileSync(tf, 'utf8'))
+      console.log(`${it.key}: 렌더된 영상 사용(${(tl.total / 60).toFixed(1)}분)`)
+    } else {
+      console.log(`${it.key} 음성·렌더`)
+      tl = await buildTimeline(JSON.parse(readFileSync(file, 'utf8')))
+      console.log(`  길이 ${(tl.total / 60).toFixed(1)}분`)
+      mp4 = await renderTimeline(tl, { long, output: join(ROOT, 'out', `${date}-${it.key}.mp4`) })
+    }
     glitchCheck(mp4)
     m.seconds = tl.total
     if (upload) {

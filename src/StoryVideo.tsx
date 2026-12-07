@@ -126,7 +126,7 @@ export const StoryVideo: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
 
   return (
     <AbsoluteFill style={{ background: shot.set === 'void' ? 'transparent' : '#000' }}>
-      <ThreeCanvas width={width} height={height} shadows="soft" camera={{ fov: height > width ? 50 : 38, near: 0.1, far: 120 }}>
+      <ThreeCanvas width={width} height={height} shadows={timeline.fast ? true : "soft"} camera={{ fov: height > width ? 50 : 38, near: 0.1, far: 120 }}>
        <LookCtx.Provider value={timeline.look === 'plastic' || timeline.look === 'studio' ? timeline.look : 'pixel'}>
         {timeline.look === 'studio' ? <StudioEnv /> : null}
         <CameraRig pos={cam.pos} look={cam.look} />
@@ -142,7 +142,7 @@ export const StoryVideo: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
           if (shot.talkSpans && a.id === shot.speaker) pose.talking = shot.talkSpans.some(([s0, s1]) => lt >= s0 && lt < s1)
           return <Actor key={a.id} id={a.id} who={who} pose={pose} t={t} />
         })}
-        {(timeline.look === 'plastic' || timeline.look === 'studio') && shot.set !== 'void' ? (
+        {(timeline.look === 'plastic' || timeline.look === 'studio') && shot.set !== 'void' && !timeline.fast ? (
           <EffectComposer multisampling={0}>
             <Bloom luminanceThreshold={0.85} intensity={0.35} mipmapBlur />
             <Vignette offset={0.3} darkness={0.35} />

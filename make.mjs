@@ -177,13 +177,13 @@ export async function buildTimeline(story, log = console.log) {
     else music.push({ mood: cur, start: sh.start, end: sh.start + sh.dur })
     if (i === shots.length - 1) music[music.length - 1].end = at + 0.6
   })
-  return { ...story, look: story.look ?? process.env.LOOK ?? 'plastic', res: Number(process.env.LONG_RES ?? story.res ?? 1080), fps: FPS, total: at + 0.6, shots, music: music.filter((m) => m.mood !== 'none') }
+  return { ...story, look: story.look ?? process.env.LOOK ?? 'plastic', res: Number(process.env.LONG_RES ?? story.res ?? 1080), fast: process.env.FAST === '1', fps: FPS, total: at + 0.6, shots, music: music.filter((m) => m.mood !== 'none') }
 }
 
 // 번들은 한 번만 만든다. 번들을 만들 때 public/ 이 복사되므로, 그 뒤에 생긴 음성 파일(다음 편의 TTS)은
 // 렌더 전에 번들 안 public/ 에 따로 넣어 준다. 안 그러면 두 번째 편부터 404 로 렌더가 멈춘다(2026-12-07 사고)
 let bundled = null
-async function serveUrl(timeline) {
+export async function serveUrl(timeline) {
   bundled ??= await bundle({ entryPoint: resolve(ROOT, 'src/index.ts'), publicDir: resolve(ROOT, 'public') })
   for (const sh of timeline?.shots ?? []) {
     if (!sh.audio) continue
@@ -196,8 +196,8 @@ async function serveUrl(timeline) {
   return bundled
 }
 
-const browserExecutable = () => process.env.CHROME || null // 일반 크롬은 프레임이 깨져 깜빡였다. headless 셸만 쓴다
-const chromiumOptions = () => ({ gl: process.env.GL ?? 'swangle' }) // GPU 없는 서버: 소프트웨어 WebGL
+export const browserExecutable = () => process.env.CHROME || null // 일반 크롬은 프레임이 깨져 깜빡였다. headless 셸만 쓴다
+export const chromiumOptions = () => ({ gl: process.env.GL ?? 'swangle' }) // GPU 없는 서버: 소프트웨어 WebGL
 
 // 시간표 → mp4. 끝나면 음량을 쇼츠·유튜브 기준(약 -14 LUFS)으로 맞춘다
 export async function renderTimeline(timeline, { long = false, output, log = console.log }) {

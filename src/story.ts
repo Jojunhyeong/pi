@@ -100,6 +100,7 @@ export interface Timeline extends Omit<Story, 'shots'> {
   music?: { mood: string; start: number; end: number }[]
   look?: 'pixel' | 'plastic' | 'studio'
   res?: number // 롱폼 세로 해상도(720 | 1080)
+  fast?: boolean // 서버 렌더 가속: 후처리(블룸) 끄고 그림자를 단순하게
 }
 
 export interface Pose {

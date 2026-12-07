@@ -2,8 +2,9 @@ name: show
 
 # 하루 두 번: 밤에 "내일 아침 뉴스" 대본, 낮에 "오늘 저녁 토크쇼" 대본을 쓴다.
 #   1) write  : Claude Code(맥스 구독)가 웹 검색 → 대본·제목·출처 작성 → 실행 요약에 대본을 펼쳐 둔다
-#   2) make   : environment "review" 승인을 기다린다(휴대폰 GitHub 앱에서 Review deployments → Approve)
-#               승인되면 음성(Google TTS) → 렌더 → 비공개 업로드 + 공개 예약(뉴스 08:00, 토크쇼 20:00 등)
+#   2) voice  : environment "review" 승인을 기다린다(휴대폰 GitHub 앱에서 Review deployments → Approve). 승인되면 음성(Google TTS)·1분 조각 나누기
+#   3) render : 조각마다 서버 한 대씩 동시에 렌더(공개 레포는 무료로 여러 대)
+#   4) finish : 이어 붙이기 → 비공개 업로드 + 공개 예약(뉴스 08:00, 토크쇼 20:00 등) → 기록 저장
 # GitHub 예약 실행은 몇 시간씩 늦을 수 있다. 정시에 돌리려면 README 의 "외부 크론" 대로 workflow_dispatch 를 부른다.
 on:
   schedule:
@@ -101,46 +102,130 @@ jobs:
             stories/history.json
           retention-days: 3
 
-  make:
+  # 승인되면 음성(TTS)을 만들고 영상을 1분짜리 조각으로 나눈다
+  voice:
     needs: write
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    environment: review # Settings → Environments → review → Required reviewers 에 본인을 넣으면 승인 대기
+    timeout-minutes: 60
+    environment: review # Settings → Environments → review → Required reviewers 에 본인을 넣으면 여기서 승인 대기
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: 대본 받기
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: scripts
           path: stories
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: npm ci
+      - id: plan
+        name: 음성·조각 나누기
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          TTS: google
+          LONG_RES: ${{ vars.LONG_RES || '720' }}
+          FAST: '1'
+        run: node render.mjs plan --program ${{ needs.write.outputs.program }} --date ${{ needs.write.outputs.date }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voiced
+          path: |
+            out/*.timeline.json
+            out/chunks.json
+            public/tts/
+          retention-days: 2
 
+  # 조각마다 서버 한 대씩 동시에 렌더(공개 레포는 무료로 여러 대를 쓴다)
+  render:
+    needs: [write, voice]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.voice.outputs.chunks) }}
+    name: render ${{ matrix.key }} ${{ matrix.idx }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: scripts
+          path: stories
+      - uses: actions/download-artifact@v4
+        with:
+          name: voiced
+          path: .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - name: 글꼴·ffmpeg 설치
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q fonts-noto-cjk fonts-noto-color-emoji ffmpeg
-
       - name: 패키지 설치
         run: |
           npm ci
           npx remotion browser ensure
-
-      - name: 음성·렌더·업로드
+      - name: 조각 렌더
         env:
-          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          CONCURRENCY: '4'
+          FAST: '1'
+        run: node render.mjs chunk --program ${{ needs.write.outputs.program }} --date ${{ needs.write.outputs.date }} --key ${{ matrix.key }} --idx ${{ matrix.idx }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.key }}-${{ matrix.idx }}
+          path: out/chunks/*.mp4
+          retention-days: 1
+
+  # 조각 이어 붙이기 → 소리 입히기 → 업로드(예약 공개) → 기록 저장
+  finish:
+    needs: [write, voice, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: scripts
+          path: stories
+      - uses: actions/download-artifact@v4
+        with:
+          name: voiced
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: out/chunks
+          merge-multiple: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 글꼴·ffmpeg 설치
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+      - name: 패키지 설치
+        run: |
+          npm ci
+          npx remotion browser ensure
+      - name: 이어 붙이기
+        env:
+          FAST: '1'
+        run: node render.mjs join --program ${{ needs.write.outputs.program }} --date ${{ needs.write.outputs.date }}
+      - name: 업로드
+        env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          TTS: google
-          CONCURRENCY: '4'
-          LONG_RES: ${{ vars.LONG_RES || '720' }}
         run: |
-          ARGS="--program ${{ needs.write.outputs.program }} --date ${{ needs.write.outputs.date }}"
+          ARGS="--program ${{ needs.write.outputs.program }} --date ${{ needs.write.outputs.date }} --prebuilt"
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ inputs.private_only }}" = "true" ]; then ARGS="$ARGS --private"; fi
           if [ "${{ inputs.publish_now }}" = "true" ]; then ARGS="$ARGS --publish-now"; fi
@@ -152,7 +237,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: videos-${{ github.run_number }}
-          path: out/*.mp4
+          path: |
+            out/*-*.mp4
+            !out/*.video.mp4
           retention-days: 1
           if-no-files-found: ignore
 
