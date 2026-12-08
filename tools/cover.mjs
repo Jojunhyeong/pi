@@ -30,12 +30,13 @@ export function styleFor(date, key, long) {
 }
 const Y = '0xffe066'
 const RED = '0xc8102e'
-const t = (name, s, o) => `drawtext=${font}textfile=${txt(name, s)}:${o}`
+const t = (name, s, o) => `drawtext=${font}expansion=none:textfile=${txt(name, s)}:${o}` // expansion=none: 글자 속 % 를 변수로 읽지 않게(35.3% 가 사라졌었음)
 const fit = (s, big, small, n = 8) => ([...s].length > n ? small : big)
 
 // 세로(1080×1920) 쇼츠 훅 글씨. en 을 주면 그 시간에만(예: 'lt(t,3)'). 아래 300px·오른쪽은 YouTube 버튼 자리라 피한다
-export function shortCover(c, name, en, style = 0) {
-  if (!c?.big) return null
+export function shortCover(c0, name, en, style = 0) {
+  if (!c0?.big) return null
+  const c = { ...c0, big: c0.big.replace(/\s*\/\/\s*/g, ' ') } // 쇼츠는 한 줄(// 가 그대로 찍혔었음)
   const w = when(en)
   const p = []
   if (style === 1) {
@@ -101,7 +102,7 @@ export function endCard(total, name, w = 1280) {
   const y = Math.round(150 * k) // 화면 위쪽(아래는 자막·속보 띠)
   return [
     `drawbox=x=${Math.round(140 * k)}:y=${y}:w=${Math.round(1000 * k)}:h=${Math.round(110 * k)}:color=0xc8102e@0.95:t=fill${when(en)}`,
-    `drawtext=${font}textfile=${txt(`${name}-end`, '구독 · 좋아요 · 알림 설정')}:fontcolor=white:fontsize=${Math.round(58 * k)}:x=(w-text_w)/2:y=${y + Math.round(24 * k)}${when(en)}`,
-    `drawtext=${font}textfile=${txt(`${name}-end2`, '매일 아침 8시 · 저녁 8시')}:fontcolor=0xffe066:fontsize=${Math.round(40 * k)}:borderw=6:bordercolor=black:x=(w-text_w)/2:y=${y + Math.round(125 * k)}${when(en)}`,
+    `drawtext=${font}expansion=none:textfile=${txt(`${name}-end`, '구독 · 좋아요 · 알림 설정')}:fontcolor=white:fontsize=${Math.round(58 * k)}:x=(w-text_w)/2:y=${y + Math.round(24 * k)}${when(en)}`,
+    `drawtext=${font}expansion=none:textfile=${txt(`${name}-end2`, '매일 아침 8시 · 저녁 8시')}:fontcolor=0xffe066:fontsize=${Math.round(40 * k)}:borderw=6:bordercolor=black:x=(w-text_w)/2:y=${y + Math.round(125 * k)}${when(en)}`,
   ].join(',')
 }
