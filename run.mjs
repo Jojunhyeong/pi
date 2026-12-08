@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { buildTimeline, renderStills, renderTimeline } from './make.mjs'
 import { setThumbnail, uploadVideo, videoStats } from './upload.mjs'
 import { PROGRAMS, ROOT, loadHistory, readMeta, saveHistory, showDate, storyDir, writeMeta } from './lib.mjs'
-import { longCover } from './tools/cover.mjs'
+import { longCover, styleFor } from './tools/cover.mjs'
 
 const args = process.argv.slice(2)
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d)
@@ -61,7 +61,7 @@ async function makeThumbnail(timeline, thumb, key) {
   const out = join(ROOT, 'out', `${date}-${key}-thumbnail.png`)
   // cover(큰 글씨 두 줄 + 빨간 띠)가 있으면 그걸로, 없으면 예전처럼 text 한 줄
   const cover = readMeta(date)[key]?.cover ?? { big: thumb?.text ?? '' }
-  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-vf', longCover(cover, `${key}-thumb`, `${PROGRAMS[program].name} ${PROGRAMS[program].program}`), out])
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-vf', longCover(cover, `${key}-thumb`, `${PROGRAMS[program].name} ${PROGRAMS[program].program}`, styleFor(date, key, true)), out])
   return out
 }
 

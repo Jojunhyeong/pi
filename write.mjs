@@ -149,7 +149,7 @@ ${taskFor[program]}
 - 대본 JSON 의 맨 위 필드: "title", "mode": "dialogue", "look": "studio", "captions"(롱폼 "bar", 쇼츠 "big"), "show": { "name": "${P.name}", "color": "#c8102e" }, "cast", "shots".
 - 대본을 쓴 뒤 반드시 \`node validate.mjs <파일> <모드>\` 로 검사하고, 통과할 때까지 고친다. 모드: ${P.items.map((i) => `${i.key}.json → ${i.mode}`).join(', ')}.
 - 마지막으로 ${rel(join(dir, `${program}-meta.json`))} 에 이 JSON 을 쓴다:
-  { ${keys.map((k) => `"${k}": { "title": "...", "description": "영상 설명 3~5줄(사실 요약)", "tags": ["10개 안팎"], "sources": [{ "title": "기사 제목", "outlet": "언론사", "url": "https://...", "date": "YYYY-MM-DD" }], "topics": ["이 편이 다룬 주제를 사건 이름으로 짧게, 1~4개(예: 한준호 행안부 장관 후보자 학력 누락)"], "cover": { "top": "윗줄 12자 이하", "big": "큰 노란 글씨 9자 이하${k === program ? '(두 줄이면 // 로 나눔)' : ''}", "band": "빨간 띠 14자 이하" }${k === program ? ', "thumbnail": { "shot": 썸네일 배경으로 쓸 컷 번호(얼굴 클로즈업·놀란 표정 컷) }' : ''} }`).join(', ')} }
+  { ${keys.map((k) => `"${k}": { "title": "...", "description": "영상 설명 3~5줄(사실 요약)", "tags": ["10개 안팎"], "sources": [{ "title": "기사 제목", "outlet": "언론사", "url": "https://...", "date": "YYYY-MM-DD" }], "topics": ["이 편이 다룬 주제를 사건 이름으로 짧게, 1~4개(예: 한준호 행안부 장관 후보자 학력 누락)"], "cover": { "top": "윗줄 12자 이하", "big": "큰 노란 글씨 9자 이하${k === program ? '(두 줄이면 // 로 나눔)' : ''}", "band": "빨간 띠 14자 이하" }${k === program ? ', "thumbnail": { "shot": 썸네일 배경으로 쓸 컷 번호(얼굴 클로즈업 컷. 최근 썸네일과 다른 캐릭터·표정으로: 봉팔만 쓰지 말고 강철 분노, 순덕 할머니 기막힘, 미나 황당 등을 돌려 쓴다) }' : ''} }`).join(', ')} }
 - 모든 실존 인물 발언은 brief 에 적은 출처에 실제로 있는 문장이어야 한다. 한 번 더 확인한다.
 - 다 끝나면 만든 파일 목록과 각 검사 결과를 한 줄씩 답한다.`
 }
