@@ -133,13 +133,17 @@ for (const [k, it] of P.items.entries()) {
       m.videoId = v.id
       meta[it.key] = m
       writeMeta(date, meta)
-      if (long) {
-        try {
-          await setThumbnail(v.id, await makeThumbnail(tl, m.thumbnail, it.key))
-        } catch (e) {
-          console.log(`${it.key} 썸네일 실패(영상은 올라감): ${e.message}`)
-          failures.push(`${it.key}-thumbnail`)
+      try {
+        if (long) await setThumbnail(v.id, await makeThumbnail(tl, m.thumbnail, it.key))
+        else {
+          // 쇼츠: 그대로 두면 YouTube 가 중간 장면을 골라 편마다 비슷해진다 → 첫 화면(훅 글씨가 덮인 0.5초)을 표지로
+          const jpg = join(ROOT, 'out', `${date}-${it.key}-cover.jpg`)
+          execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', '0.5', '-i', mp4, '-frames:v', '1', '-q:v', '3', jpg])
+          await setThumbnail(v.id, jpg)
         }
+      } catch (e) {
+        console.log(`${it.key} 썸네일 실패(영상은 올라감): ${e.message}`)
+        if (long) failures.push(`${it.key}-thumbnail`)
       }
       const hist = loadHistory()
       const h = hist.find((x) => x.date === date && x.key === it.key)

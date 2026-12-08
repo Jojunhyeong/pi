@@ -81,7 +81,7 @@ export async function uploadVideo(file, { title, description, tags = [], publish
 export async function setThumbnail(videoId, png) {
   const res = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}&uploadType=media`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${await accessToken()}`, 'content-type': 'image/png' },
+    headers: { authorization: `Bearer ${await accessToken()}`, 'content-type': png.endsWith('.jpg') ? 'image/jpeg' : 'image/png' },
     body: readFileSync(png),
   })
   if (!res.ok) {
