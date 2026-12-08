@@ -303,7 +303,10 @@
     },
     "program": "talk",
     "publish": "20:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 828.26,
+    "rendered": "2026-12-08T05:18:31.116Z",
+    "videoId": "g3eIKUhp-P4"
   },
   "talk-clip1": {
     "title": "텃밭서 11%p 빠졌다? 대통령 지지율 35.3%, 호남 48.6% 과반 붕괴",
@@ -344,6 +347,9 @@
     },
     "program": "talk",
     "publish": "22:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 61.54,
+    "rendered": "2026-12-08T05:18:45.196Z",
+    "videoId": "PU9E5A7tWlk"
   }
 }
