@@ -6,7 +6,7 @@
     "file": "stories/2026-12-08/news.json",
     "title": "IQ 163이 154로? 장관 후보자 사과·여당 전 대표 '무능' 직격 정리",
     "videoId": "_PN8Yut23xQ",
-    "views": 3,
+    "views": 5,
     "viewsAge": 1,
     "topics": [
       "한준호 행안부 장관 후보자 학력 누락·IQ 154 정정",
@@ -24,7 +24,7 @@
     "file": "stories/2026-12-08/news-clip1.json",
     "title": "IQ 163이 154로? 행안부 장관 후보자 학력 누락 사과 정리",
     "videoId": "y14RCKMyB74",
-    "views": 1151,
+    "views": 1153,
     "viewsAge": 1,
     "topics": [
       "한준호 행안부 장관 후보자 학력 누락·IQ 154 정정"
@@ -37,7 +37,7 @@
     "file": "stories/2026-12-08/news-clip2.json",
     "title": "여당 전 대표가 자기 당에 '무' 자 7번? 정청래 회견 정리",
     "videoId": "lLxim1zo6dI",
-    "views": 633,
+    "views": 649,
     "viewsAge": 1,
     "topics": [
       "정청래 전 대표 \"민주당 무능\" 회견·김민석 반응"
@@ -68,7 +68,7 @@
     "topics": [
       "국민의힘 대출 총량규제 법제화"
     ],
-    "views": 151,
+    "views": 154,
     "viewsAge": 2
   },
   {
@@ -82,7 +82,9 @@
       "이 대통령 내란특수본 방문 수사 개입 논란",
       "서울중앙지법 판사회의 대법원장 탄핵 반대·민주당 의총 생중계"
     ],
-    "videoId": "g3eIKUhp-P4"
+    "videoId": "g3eIKUhp-P4",
+    "views": 0,
+    "viewsAge": 1
   },
   {
     "date": "2026-12-08",
@@ -93,7 +95,9 @@
     "topics": [
       "리얼미터 대통령 지지율 35.3%·호남 11%p 하락"
     ],
-    "videoId": "PU9E5A7tWlk"
+    "videoId": "PU9E5A7tWlk",
+    "views": 0,
+    "viewsAge": 1
   },
   {
     "date": "2026-12-09",
@@ -106,7 +110,8 @@
       "이 대통령 X 부동산 보도 비판 '재밌다' 글",
       "조희대 대법원장 탄핵안 9일 발의 방침",
       "이 대통령 국무회의 '정파적 선동' 발언"
-    ]
+    ],
+    "videoId": "w-gMyAhkNcQ"
   },
   {
     "date": "2026-12-09",
@@ -116,7 +121,8 @@
     "title": "MBC 다니며 FTA 직접 협상? 장관 후보자 국회 발언 의혹에 여당서도 \"양파처럼\"",
     "topics": [
       "한준호 후보자 국회 발언 허위·과장 의혹(한·중 FTA 직접 협상)"
-    ]
+    ],
+    "videoId": "AstyY2J1A8k"
   },
   {
     "date": "2026-12-09",
@@ -126,6 +132,7 @@
     "title": "종부세 기사 보고 \"재밌다\"? 대통령 X 글에 국민의힘 \"조롱\" 반발",
     "topics": [
       "이 대통령 X 부동산 보도 비판 '재밌다' 글"
-    ]
+    ],
+    "videoId": "-B4NUD64HOg"
   }
 ]

@@ -124,7 +124,10 @@
     },
     "program": "news",
     "publish": "08:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 521.5400000000001,
+    "rendered": "2026-12-08T13:10:41.939Z",
+    "videoId": "w-gMyAhkNcQ"
   },
   "news-clip1": {
     "title": "MBC 다니며 FTA 직접 협상? 장관 후보자 국회 발언 의혹에 여당서도 \"양파처럼\"",
@@ -171,7 +174,10 @@
     },
     "program": "news",
     "publish": "08:30",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 56.559999999999995,
+    "rendered": "2026-12-08T13:10:55.869Z",
+    "videoId": "AstyY2J1A8k"
   },
   "news-clip2": {
     "title": "종부세 기사 보고 \"재밌다\"? 대통령 X 글에 국민의힘 \"조롱\" 반발",
@@ -224,7 +230,10 @@
     },
     "program": "news",
     "publish": "12:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 55.349999999999994,
+    "rendered": "2026-12-08T13:11:02.610Z",
+    "videoId": "-B4NUD64HOg"
   },
   "usage": {
     "news": {
