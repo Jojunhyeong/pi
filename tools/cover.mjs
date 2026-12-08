@@ -4,8 +4,11 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from '../lib.mjs'
 
-const FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
-const font = existsSync(FONT) ? `fontfile=${FONT}:` : ''
+// 한글 굵은 글꼴. 없으면 글자가 네모(□)로 나오므로 조용히 넘어가지 말고 멈춘다(2026-12-08 썸네일이 □로 나갔음)
+const FONTS = ['NotoSansCJK-Black.ttc', 'NotoSansCJK-Bold.ttc'].flatMap((f) => [`/usr/share/fonts/opentype/noto/${f}`, `/usr/share/fonts/noto-cjk/${f}`])
+const FONT = FONTS.find((f) => existsSync(f))
+if (!FONT) throw new Error(`한글 글꼴이 없음: ${FONTS.join(', ')} (apt-get install fonts-noto-cjk fonts-noto-cjk-extra)`)
+const font = `fontfile=${FONT}:`
 const dir = join(ROOT, 'out', 'text')
 
 // drawtext 는 글자를 파일로 넘겨야 따옴표·쌍점이 안전하다

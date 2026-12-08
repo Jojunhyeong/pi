@@ -205,7 +205,7 @@ jobs:
       - name: 글꼴·ffmpeg 설치
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-cjk-extra fonts-noto-color-emoji ffmpeg
       - name: 패키지 설치
         run: |
           npm ci
@@ -250,7 +250,7 @@ jobs:
       - name: 글꼴·ffmpeg 설치
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-color-emoji ffmpeg
+          sudo apt-get install -y -q fonts-noto-cjk fonts-noto-cjk-extra fonts-noto-color-emoji ffmpeg
       - name: 패키지 설치
         run: |
           npm ci

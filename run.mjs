@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { buildTimeline, renderStills, renderTimeline } from './make.mjs'
 import { setThumbnail, uploadVideo, videoStats } from './upload.mjs'
 import { PROGRAMS, ROOT, loadHistory, readMeta, saveHistory, showDate, storyDir, writeMeta } from './lib.mjs'
-import { longCover, styleFor } from './tools/cover.mjs'
+import { longCover, shortCover, styleFor } from './tools/cover.mjs'
 
 const args = process.argv.slice(2)
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d)
@@ -27,7 +27,6 @@ const upload = !args.includes('--no-upload')
 const privateOnly = args.includes('--private')
 const publicNow = args.includes('--publish-now')
 const prebuilt = args.includes('--prebuilt') // render.mjs 로 나눠 렌더한 결과(out/<날짜>-<key>.mp4)를 그대로 올린다
-const FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 
 const FOOTER = `
 
@@ -83,6 +82,35 @@ async function refreshViews() {
   } catch (e) {
     console.log(`조회수를 못 받음: ${e.message}`)
   }
+}
+
+// --thumbs: 이미 올린 편의 썸네일만 다시 만들어 바꾼다(영상은 그대로). 음성은 캐시에서 다시 쓴다
+if (args.includes('--thumbs')) {
+  const meta = readMeta(date)
+  let bad = 0
+  for (const it of P.items) {
+    const m = meta[it.key]
+    if (!m?.videoId) continue
+    try {
+      const tl = await buildTimeline(JSON.parse(readFileSync(join(dir, `${it.key}.json`), 'utf8')))
+      let img
+      if (it.comp === 'long') img = await makeThumbnail(tl, m.thumbnail, it.key)
+      else {
+        process.env.STILL_AT = '0.05'
+        const [png] = await renderStills(tl, { long: false, shots: [1], prefix: join(ROOT, 'out', `${date}-${it.key}-first`) })
+        delete process.env.STILL_AT
+        img = join(ROOT, 'out', `${date}-${it.key}-cover.jpg`)
+        const vf = shortCover(m.cover, `${it.key}-thumbs`, null, styleFor(date, it.key, false))
+        execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, ...(vf ? ['-vf', vf] : []), '-q:v', '3', img])
+      }
+      console.log(`${it.key} (https://youtu.be/${m.videoId})`)
+      if (!(await setThumbnail(m.videoId, img))) bad++
+    } catch (e) {
+      console.log(`${it.key} 썸네일 실패: ${e.message}`)
+      bad++
+    }
+  }
+  process.exit(bad ? 1 : 0)
 }
 
 if (upload) await refreshViews()
