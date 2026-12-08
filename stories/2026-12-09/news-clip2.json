@@ -1,0 +1,25 @@
+{
+ "title": "종부세 기사 보고 \"재밌다\"? 대통령 X 글에 국민의힘 \"조롱\" 반발",
+ "mode": "dialogue",
+ "look": "studio",
+ "captions": "big",
+ "show": { "name": "애국 시사극장", "color": "#c8102e" },
+ "cast": {
+  "bongpal": { "name": "봉팔", "skin": "#eab48b", "noseC": "#de9576", "lip": "#a85a4c", "shirt": "#1f5f5b", "pants": "#1d2a2a", "tie": "#e2412b", "hair": "#14100d", "hairStyle": "slick", "headW": 0.96, "nose": 0.13, "browT": 0.05, "glasses": "#1b1814", "age": "adult", "voice": "Orus" },
+  "mina": { "name": "미나", "skin": "#f3c9a5", "noseC": "#eaa98a", "lip": "#c4505a", "shirt": "#9e2a3a", "pants": "#2b2b33", "hair": "#3a2418", "hairStyle": "long", "headW": 0.92, "nose": 0.12, "browT": 0.045, "build": "slim", "age": "adult", "voice": "Kore" },
+  "sunduk": { "name": "순덕 할머니", "skin": "#efc29c", "noseC": "#e4a587", "lip": "#b56a5c", "shirt": "#8e3a9e", "pants": "#4a3b33", "outfit": "cardigan", "hair": "#d4d2cf", "hairStyle": "perm", "headW": 1.0, "nose": 0.15, "browT": 0.045, "age": "elder", "voice": "Gacrux" }
+ },
+ "shots": [
+  { "say": "세금 고지서에 한숨 쉬는디, 대통령은 재밌다네?", "speaker": "sunduk", "set": "shop", "cam": "close:sunduk", "music": "tense", "sfx": "boing", "card": "李 대통령 X 글 \"…전혀 다른 시각과 해석이 재밌다\"", "actors": [{ "id": "sunduk", "at": [-1.4, -2.3], "face": 30, "talk": true, "pose": "shock", "mood": "shock", "hold": "note" }, { "id": "mina", "at": [1.6, 0.4], "face": -60 }] },
+  { "say": "이재명 대통령이 어제 엑스에 부동산 보도 비판 글을 올렸습니다.", "speaker": "mina", "set": "newsdesk", "cam": "close:mina", "headline": "李 대통령 X 글 \"재밌다\" 논란", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "같은 기자의 2024년, 2026년 종부세 기사 논조가 다르다는 글을 공유하면서요.", "speaker": "mina", "set": "newsdesk", "cam": "mid", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "대통령의 말입니다. \"동일 현상에 대한 전혀 다른 시각과 해석이 재밌다.\"", "speaker": "bongpal", "set": "newsdesk", "cam": "face:bongpal", "sfx": "ding", "card": "이 대통령(12.8, X) \"동일 현상에 대한 전혀 다른 시각과 해석이 재밌다\"", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "투기 비호 보도엔 \"허위 사실을 대놓고 조작하는 경우도 비일비재한데\"라고도 썼습니다.", "speaker": "mina", "set": "newsdesk", "cam": "close:mina", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "의견은 너그럽게 보자며 \"너무 나무라지는 마시기 바란다\"고도 했습니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "close:bongpal", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "국민의힘은 공감이 아니라 노골적인 조롱이라고 비판했습니다.", "speaker": "mina", "set": "newsdesk", "cam": "mid", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "그러니께 한마디로 이거여. 손님 지갑 털리는데 재밌다는 주인, 봤어?", "speaker": "sunduk", "set": "shop", "cam": "close:sunduk", "actors": [{ "id": "sunduk", "at": [-1.4, -2.3], "face": 30, "talk": true, "pose": "point", "mood": "angry" }, { "id": "mina", "at": [1.6, 0.4], "face": -60, "pose": "laugh", "mood": "happy" }] },
+  { "say": "시장에서 그렇게 장사하면 사흘 만에 망혀!", "speaker": "sunduk", "set": "shop", "cam": "face:sunduk", "sfx": "thud", "punch": true, "actors": [{ "id": "sunduk", "at": [-1.4, -2.3], "face": 30, "talk": true, "pose": "angry", "mood": "angry" }, { "id": "mina", "at": [1.6, 0.4], "face": -60 }] },
+  { "say": "생각은 시절 따라 바뀔 수 있다는 말도 했죠. 정치권이 제일 반길 말입니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "face:bongpal", "sfx": "boing", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20, "pose": "laugh", "mood": "happy" }] },
+  { "say": "매일 아침 8시 애국 시사극장, 구독하고 받아 보세요.", "speaker": "bongpal", "set": "newsdesk", "cam": "mid", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0, "pose": "wave" }, { "id": "mina", "at": [1.6, 0.6], "face": 0 }] }
+ ]
+}
