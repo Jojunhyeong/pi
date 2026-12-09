@@ -1,0 +1,24 @@
+{
+ "title": "의혹 70여 개? \"석유처럼 파도 파도\" 장관 후보자 청문회 오늘…야당 \"시간 낭비\"",
+ "mode": "dialogue",
+ "look": "studio",
+ "captions": "big",
+ "show": { "name": "애국 시사극장", "color": "#c8102e" },
+ "cast": {
+  "bongpal": { "name": "봉팔", "skin": "#eab48b", "noseC": "#de9576", "lip": "#a85a4c", "shirt": "#1f5f5b", "pants": "#1d2a2a", "tie": "#e2412b", "hair": "#14100d", "hairStyle": "slick", "headW": 0.96, "nose": 0.13, "browT": 0.05, "glasses": "#1b1814", "age": "adult", "voice": "Orus" },
+  "mina": { "name": "미나", "skin": "#f3c9a5", "noseC": "#eaa98a", "lip": "#c4505a", "shirt": "#9e2a3a", "pants": "#2b2b33", "hair": "#3a2418", "hairStyle": "long", "headW": 0.92, "nose": 0.12, "browT": 0.045, "build": "slim", "age": "adult", "voice": "Kore" },
+  "sunduk": { "name": "순덕 할머니", "skin": "#efc29c", "noseC": "#e4a587", "lip": "#b56a5c", "shirt": "#8e3a9e", "pants": "#4a3b33", "outfit": "cardigan", "hair": "#d4d2cf", "hairStyle": "perm", "headW": 1.0, "nose": 0.15, "browT": 0.045, "age": "elder", "voice": "Gacrux" }
+ },
+ "shots": [
+  { "say": "장관 후보자 의혹이 70여 개? 청문회가 오늘 오전 10시입니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "face:bongpal", "music": "tense", "sfx": "thud", "card": "의혹 70여 개?", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0, "pose": "shock", "mood": "shock" }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "강명구 간사는 '거짓말이 중동 유전의 석유처럼 파도 파도 끝없이 나오고 있다'고 했습니다.", "speaker": "mina", "set": "newsdesk", "cam": "close:mina", "card": "강명구 \"중동 유전의 석유처럼 파도 파도 끝없이\"", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "주호영 의원은 의혹이 70여 개라며 청문회를 이틀 이상 하자고 했습니다.", "speaker": "mina", "set": "newsdesk", "cam": "mid", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20, "mood": "shock" }] },
+  { "say": "강 간사는 '인사청문회를 여는 것 자체가 시간 낭비, 세금 낭비'라고까지 했습니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "close:bongpal", "sfx": "ding", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "주소지도 쟁점입니다. 약 6년간 세 차례 옮겼고, 총선 직전 가족이 전입했다 21일 만에 돌아왔다고 전해졌습니다.", "speaker": "mina", "set": "newsdesk", "cam": "close:mina", "card": "주소 이전 6년간 3차례 · 가족 전입 21일 만에 복귀", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "후보자 측은 '주소지 변경이 모두 필요에서 비롯된 이사 등에 따른 조치였다'는 입장입니다.", "speaker": "bongpal", "set": "newsdesk", "cam": "mid", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0 }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] },
+  { "say": "물론 아직 모두 의혹 단계입니다.", "speaker": "mina", "set": "newsdesk", "cam": "close:mina", "actors": [{ "id": "mina", "at": [1.6, 0.6], "talk": true, "face": 0 }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }] },
+  { "say": "청문회는 하루, 의혹은 70개? 하나에 7분도 안 되는구먼.", "speaker": "sunduk", "set": "newsdesk", "cam": "close:sunduk", "music": "happy", "actors": [{ "id": "sunduk", "at": [3.7, 1.3], "talk": true, "face": -20, "pose": "shock", "mood": "shock" }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20 }, { "id": "mina", "at": [1.6, 0.6], "face": 30 }] },
+  { "say": "그러니께 한마디로 이거여. 물어볼 게 70개면, 손님은 벌써 딴 가게 갔어!", "speaker": "sunduk", "set": "newsdesk", "cam": "face:sunduk", "sfx": "boing", "punch": true, "actors": [{ "id": "sunduk", "at": [3.7, 1.3], "talk": true, "face": -20, "pose": "point" }, { "id": "bongpal", "at": [-1.6, 0.6], "face": 20, "pose": "laugh", "mood": "happy" }, { "id": "mina", "at": [1.6, 0.6], "face": 30 }] },
+  { "say": "매일 아침 8시, 구독하고 받아 보세요.", "speaker": "bongpal", "set": "newsdesk", "cam": "mid", "actors": [{ "id": "bongpal", "at": [-1.6, 0.6], "talk": true, "face": 0, "pose": "wave" }, { "id": "mina", "at": [1.6, 0.6], "face": -20 }] }
+ ]
+}
