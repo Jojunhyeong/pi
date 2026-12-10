@@ -6,9 +6,13 @@ import { ROOT } from '../lib.mjs'
 
 // 한글 굵은 글꼴. 없으면 글자가 네모(□)로 나오므로 조용히 넘어가지 말고 멈춘다(2026-12-08 썸네일이 □로 나갔음)
 const FONTS = ['NotoSansCJK-Black.ttc', 'NotoSansCJK-Bold.ttc'].flatMap((f) => [`/usr/share/fonts/opentype/noto/${f}`, `/usr/share/fonts/noto-cjk/${f}`])
-const FONT = FONTS.find((f) => existsSync(f))
-if (!FONT) throw new Error(`한글 글꼴이 없음: ${FONTS.join(', ')} (apt-get install fonts-noto-cjk fonts-noto-cjk-extra)`)
-const font = `fontfile=${FONT}:`
+// 글꼴은 실제로 글씨를 그릴 때만 찾는다(음성·렌더 단계 서버엔 글꼴이 없어도 된다. 처음엔 불러오자마자 멈춰서 12/9~12/11 실행이 전부 실패했음)
+let FONT
+const fontOpt = () => {
+  FONT ??= FONTS.find((f) => existsSync(f))
+  if (!FONT) throw new Error(`한글 글꼴이 없음: ${FONTS.join(', ')} (apt-get install fonts-noto-cjk fonts-noto-cjk-extra)`)
+  return `fontfile=${FONT}:`
+}
 const dir = join(ROOT, 'out', 'text')
 
 // drawtext 는 글자를 파일로 넘겨야 따옴표·쌍점이 안전하다
@@ -30,7 +34,7 @@ export function styleFor(date, key, long) {
 }
 const Y = '0xffe066'
 const RED = '0xc8102e'
-const t = (name, s, o) => `drawtext=${font}expansion=none:textfile=${txt(name, s)}:${o}` // expansion=none: 글자 속 % 를 변수로 읽지 않게(35.3% 가 사라졌었음)
+const t = (name, s, o) => `drawtext=${fontOpt()}expansion=none:textfile=${txt(name, s)}:${o}` // expansion=none: 글자 속 % 를 변수로 읽지 않게(35.3% 가 사라졌었음)
 const fit = (s, big, small, n = 8) => ([...s].length > n ? small : big)
 
 // 세로(1080×1920) 쇼츠 훅 글씨. en 을 주면 그 시간에만(예: 'lt(t,3)'). 아래 300px·오른쪽은 YouTube 버튼 자리라 피한다
@@ -102,7 +106,7 @@ export function endCard(total, name, w = 1280) {
   const y = Math.round(150 * k) // 화면 위쪽(아래는 자막·속보 띠)
   return [
     `drawbox=x=${Math.round(140 * k)}:y=${y}:w=${Math.round(1000 * k)}:h=${Math.round(110 * k)}:color=0xc8102e@0.95:t=fill${when(en)}`,
-    `drawtext=${font}expansion=none:textfile=${txt(`${name}-end`, '구독 · 좋아요 · 알림 설정')}:fontcolor=white:fontsize=${Math.round(58 * k)}:x=(w-text_w)/2:y=${y + Math.round(24 * k)}${when(en)}`,
-    `drawtext=${font}expansion=none:textfile=${txt(`${name}-end2`, '매일 아침 8시 · 저녁 8시')}:fontcolor=0xffe066:fontsize=${Math.round(40 * k)}:borderw=6:bordercolor=black:x=(w-text_w)/2:y=${y + Math.round(125 * k)}${when(en)}`,
+    `drawtext=${fontOpt()}expansion=none:textfile=${txt(`${name}-end`, '구독 · 좋아요 · 알림 설정')}:fontcolor=white:fontsize=${Math.round(58 * k)}:x=(w-text_w)/2:y=${y + Math.round(24 * k)}${when(en)}`,
+    `drawtext=${fontOpt()}expansion=none:textfile=${txt(`${name}-end2`, '매일 아침 8시 · 저녁 8시')}:fontcolor=0xffe066:fontsize=${Math.round(40 * k)}:borderw=6:bordercolor=black:x=(w-text_w)/2:y=${y + Math.round(125 * k)}${when(en)}`,
   ].join(',')
 }
