@@ -67,15 +67,25 @@ if (cmd === 'plan') {
   const output = join(OUT, 'chunks', `${key}-${String(idx).padStart(3, '0')}.mp4`)
   const t0 = Date.now()
   let last = -1
-  await renderMedia({
-    composition, serveUrl: url, codec: 'h264', outputLocation: output, inputProps: { timeline: tl },
-    browserExecutable: browserExecutable(), chromiumOptions: chromiumOptions(),
-    concurrency: Number(process.env.CONCURRENCY ?? 2), frameRange: [c.from, c.to], muted: true,
-    onProgress: ({ progress }) => {
-      const p = Math.floor(progress * 10)
-      if (p !== last) { last = p; console.log(`  ${key}#${idx} ${p * 10}%`) }
-    },
-  })
+  // 브라우저가 가끔 'Timed out evaluating page function' 으로 멈춘다(2026-12-11) → 조각 하나는 3번까지 다시 해 본다
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await renderMedia({
+        composition, serveUrl: url, codec: 'h264', outputLocation: output, inputProps: { timeline: tl },
+        browserExecutable: browserExecutable(), chromiumOptions: chromiumOptions(), timeoutInMilliseconds: 120_000,
+        concurrency: Number(process.env.CONCURRENCY ?? 2), frameRange: [c.from, c.to], muted: true,
+        onProgress: ({ progress }) => {
+          const p = Math.floor(progress * 10)
+          if (p !== last) { last = p; console.log(`  ${key}#${idx} ${p * 10}%`) }
+        },
+      })
+      break
+    } catch (e) {
+      if (attempt >= 3) throw e
+      console.log(`  ${key}#${idx} ${attempt}번째 실패, 다시 시도: ${e.message.split('\n')[0]}`)
+      last = -1
+    }
+  }
   console.log(`${output} (${c.to - c.from + 1}프레임, ${((Date.now() - t0) / 1000).toFixed(0)}초)`)
 } else if (cmd === 'join') {
   for (const it of PROGRAMS[program].items) {
