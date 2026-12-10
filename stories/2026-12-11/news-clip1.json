@@ -1,0 +1,25 @@
+{
+ "title": "\"청탁을 받은 사람은 저였고\"? 장관 후보자 보도 무마 의혹…후보자는 \"어떤 요청도 한 바가 없다\"",
+ "mode": "dialogue",
+ "look": "studio",
+ "captions": "big",
+ "show": { "name": "애국 시사극장", "color": "#c8102e" },
+ "cast": {
+  "bongpal": { "name": "봉팔", "skin": "#eab48b", "noseC": "#de9576", "lip": "#a85a4c", "shirt": "#1f5f5b", "pants": "#1d2a2a", "tie": "#e2412b", "hair": "#14100d", "hairStyle": "slick", "headW": 0.96, "nose": 0.13, "browT": 0.05, "glasses": "#1b1814", "age": "adult", "voice": "Orus" },
+  "mina": { "name": "미나", "skin": "#f3c9a5", "noseC": "#eaa98a", "lip": "#c4505a", "shirt": "#9e2a3a", "pants": "#2b2b33", "hair": "#3a2418", "hairStyle": "long", "headW": 0.92, "nose": 0.12, "browT": 0.045, "build": "slim", "age": "adult", "voice": "Kore" },
+  "gangcheol": { "name": "강철", "skin": "#e2ad84", "noseC": "#d98f6e", "lip": "#9e5446", "shirt": "#383d45", "pants": "#25282d", "tie": "#c92a2a", "hair": "#2a2522", "hairStyle": "short", "headW": 1.1, "nose": 0.18, "browT": 0.08, "build": "stout", "age": "adult", "voice": "Algenib" }
+ },
+ "shots": [
+  { "say": "장관 후보자가 비리 보도를 막아 달라 청탁했다? 전직 MBC 사장의 주장입니다!", "speaker": "gangcheol", "set": "talkshow", "cam": "face:gangcheol", "music": "tense", "sfx": "thud", "card": "\"청탁을 받은 사람은 저였고, 저는 거절했다\"", "actors": [{ "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true, "talk": true, "pose": "shock", "mood": "shock" }, { "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true }] },
+  { "say": "최승호 뉴스타파 PD가 어제 페이스북에 올린 주장입니다.", "speaker": "bongpal", "set": "talkshow", "cam": "close:bongpal", "actors": [{ "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true, "talk": true }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true }] },
+  { "say": "한준호 장관 후보자가 김병기 의원 비리 의혹 보도 무마를 청탁했다는 겁니다.", "speaker": "mina", "set": "talkshow", "cam": "close:mina", "actors": [{ "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true, "talk": true }, { "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true }] },
+  { "say": "한 후보자는 청문회에서 '어떤 요청도 한 바가 없다'고 했습니다.", "speaker": "bongpal", "set": "talkshow", "cam": "close:bongpal", "card": "한준호 \"어떤 요청도 한 바가 없다\"", "actors": [{ "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true, "talk": true }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true }] },
+  { "say": "김 의원 쪽 이야기가 있어 연락했고, '가족 문제까지는 이야기하지 말아 달라'는 취지로 말했답니다.", "speaker": "mina", "set": "talkshow", "cam": "mid", "actors": [{ "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true, "talk": true }, { "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true, "pose": "shock", "mood": "shock" }] },
+  { "say": "그리고 담당 기자가 누군지 알려줬을 뿐이랍니다.", "speaker": "bongpal", "set": "talkshow", "cam": "close:bongpal", "actors": [{ "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true, "talk": true }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true }] },
+  { "say": "아니, 이게 말이 됩니까! 기자 이름은 왜 알려 줍니까, 꽃바구니 보내려고요?", "speaker": "gangcheol", "set": "talkshow", "cam": "face:gangcheol", "sfx": "boing", "punch": true, "actors": [{ "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true, "talk": true, "pose": "angry", "mood": "angry" }, { "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true, "pose": "laugh", "mood": "happy" }] },
+  { "say": "2016년 민주당은 청와대 홍보수석의 보도 개입을 '국헌문란 행위'라 했습니다.", "speaker": "mina", "set": "talkshow", "cam": "close:mina", "card": "2016 민주당 \"…국헌문란 행위\"", "actors": [{ "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true, "talk": true, "pose": "point" }, { "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true }] },
+  { "say": "그때는 국헌문란, 지금은 양해 부탁? 잣대가 고무줄입니다!", "speaker": "gangcheol", "set": "talkshow", "cam": "close:gangcheol", "actors": [{ "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true, "talk": true, "pose": "point", "mood": "angry" }, { "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true }] },
+  { "say": "물론 양측 주장이 엇갈리는 의혹 단계입니다.", "speaker": "bongpal", "set": "talkshow", "cam": "mid", "actors": [{ "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true, "talk": true }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true }] },
+  { "say": "매일 아침 8시 애국 시사극장, 구독!", "speaker": "bongpal", "set": "talkshow", "cam": "wide", "actors": [{ "id": "bongpal", "at": [-3.6, 0.8], "face": 60, "sit": true, "talk": true, "pose": "wave" }, { "id": "mina", "at": [-1.2, -0.4], "face": 20, "sit": true, "pose": "wave" }, { "id": "gangcheol", "at": [1.2, -0.4], "face": -20, "sit": true }] }
+ ]
+}
