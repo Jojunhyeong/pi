@@ -125,7 +125,10 @@
     },
     "program": "news",
     "publish": "08:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 507.4000000000001,
+    "rendered": "2026-12-11T00:02:59.778Z",
+    "videoId": "BY_DT-uG-co"
   },
   "news-clip1": {
     "title": "\"청탁을 받은 사람은 저였고\"? 장관 후보자 보도 무마 의혹…후보자는 \"어떤 요청도 한 바가 없다\"",
@@ -172,7 +175,10 @@
     },
     "program": "news",
     "publish": "08:30",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 56.629999999999995,
+    "rendered": "2026-12-11T00:03:14.273Z",
+    "videoId": "k6D7LW6us9c"
   },
   "news-clip2": {
     "title": "헌정사 첫 대법원장 탄핵 169표 가결…헌재 최장 180일인데 정년은 내년 6월?",
@@ -225,7 +231,10 @@
     },
     "program": "news",
     "publish": "12:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 57.460000000000015,
+    "rendered": "2026-12-11T00:03:21.658Z",
+    "videoId": "bbcPjfuXiYs"
   },
   "usage": {
     "news": {

@@ -7,7 +7,7 @@
     "title": "IQ 163이 154로? 장관 후보자 사과·여당 전 대표 '무능' 직격 정리",
     "videoId": "_PN8Yut23xQ",
     "views": 5,
-    "viewsAge": 1,
+    "viewsAge": 3,
     "topics": [
       "한준호 행안부 장관 후보자 학력 누락·IQ 154 정정",
       "정청래 전 대표 \"민주당 무능\" 회견·김민석 반응",
@@ -24,8 +24,8 @@
     "file": "stories/2026-12-08/news-clip1.json",
     "title": "IQ 163이 154로? 행안부 장관 후보자 학력 누락 사과 정리",
     "videoId": "y14RCKMyB74",
-    "views": 1153,
-    "viewsAge": 1,
+    "views": 1255,
+    "viewsAge": 3,
     "topics": [
       "한준호 행안부 장관 후보자 학력 누락·IQ 154 정정"
     ]
@@ -37,8 +37,8 @@
     "file": "stories/2026-12-08/news-clip2.json",
     "title": "여당 전 대표가 자기 당에 '무' 자 7번? 정청래 회견 정리",
     "videoId": "lLxim1zo6dI",
-    "views": 649,
-    "viewsAge": 1,
+    "views": 716,
+    "viewsAge": 3,
     "topics": [
       "정청래 전 대표 \"민주당 무능\" 회견·김민석 반응"
     ]
@@ -56,7 +56,7 @@
       "국민의힘 대출 총량규제 법제화"
     ],
     "views": 1,
-    "viewsAge": 2
+    "viewsAge": 4
   },
   {
     "date": "2026-12-07",
@@ -68,8 +68,8 @@
     "topics": [
       "국민의힘 대출 총량규제 법제화"
     ],
-    "views": 154,
-    "viewsAge": 2
+    "views": 153,
+    "viewsAge": 4
   },
   {
     "date": "2026-12-08",
@@ -83,8 +83,8 @@
       "서울중앙지법 판사회의 대법원장 탄핵 반대·민주당 의총 생중계"
     ],
     "videoId": "g3eIKUhp-P4",
-    "views": 0,
-    "viewsAge": 1
+    "views": 4,
+    "viewsAge": 3
   },
   {
     "date": "2026-12-08",
@@ -96,8 +96,8 @@
       "리얼미터 대통령 지지율 35.3%·호남 11%p 하락"
     ],
     "videoId": "PU9E5A7tWlk",
-    "views": 0,
-    "viewsAge": 1
+    "views": 867,
+    "viewsAge": 3
   },
   {
     "date": "2026-12-09",
@@ -111,7 +111,9 @@
       "조희대 대법원장 탄핵안 9일 발의 방침",
       "이 대통령 국무회의 '정파적 선동' 발언"
     ],
-    "videoId": "w-gMyAhkNcQ"
+    "videoId": "w-gMyAhkNcQ",
+    "views": 7,
+    "viewsAge": 2
   },
   {
     "date": "2026-12-09",
@@ -122,7 +124,9 @@
     "topics": [
       "한준호 후보자 국회 발언 허위·과장 의혹(한·중 FTA 직접 협상)"
     ],
-    "videoId": "AstyY2J1A8k"
+    "videoId": "AstyY2J1A8k",
+    "views": 1145,
+    "viewsAge": 2
   },
   {
     "date": "2026-12-09",
@@ -133,7 +137,9 @@
     "topics": [
       "이 대통령 X 부동산 보도 비판 '재밌다' 글"
     ],
-    "videoId": "-B4NUD64HOg"
+    "videoId": "-B4NUD64HOg",
+    "views": 612,
+    "viewsAge": 2
   },
   {
     "date": "2026-12-09",
@@ -223,7 +229,8 @@
       "한준호 후보자 '김병기 보도 무마 청탁' 의혹(최승호 PD 주장)",
       "이 대통령 '집값 급격한 변동 유의' 발언",
       "이 대통령 새벽 X '목소리만 요란' 글"
-    ]
+    ],
+    "videoId": "BY_DT-uG-co"
   },
   {
     "date": "2026-12-11",
@@ -233,7 +240,8 @@
     "title": "\"청탁을 받은 사람은 저였고\"? 장관 후보자 보도 무마 의혹…후보자는 \"어떤 요청도 한 바가 없다\"",
     "topics": [
       "한준호 후보자 '김병기 보도 무마 청탁' 의혹(최승호 PD 주장)"
-    ]
+    ],
+    "videoId": "k6D7LW6us9c"
   },
   {
     "date": "2026-12-11",
@@ -243,6 +251,7 @@
     "title": "헌정사 첫 대법원장 탄핵 169표 가결…헌재 최장 180일인데 정년은 내년 6월?",
     "topics": [
       "조희대 대법원장 탄핵소추안 가결·직무정지"
-    ]
+    ],
+    "videoId": "bbcPjfuXiYs"
   }
 ]
