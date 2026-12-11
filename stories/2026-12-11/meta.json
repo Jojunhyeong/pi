@@ -369,7 +369,10 @@
     },
     "program": "talk",
     "publish": "20:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 840.8199999999996,
+    "rendered": "2026-12-11T05:17:46.887Z",
+    "videoId": "mJaiHjFdvwI"
   },
   "talk-clip1": {
     "title": "6개월 만에 22%p 뚝? 대통령 지지율 35% 취임 후 최저…서울 26%·70세 이상 17%p 빠졌다",
@@ -416,6 +419,9 @@
     },
     "program": "talk",
     "publish": "22:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 72.39999999999999,
+    "rendered": "2026-12-11T05:18:02.292Z",
+    "videoId": "gRoh4iFRF8A"
   }
 }

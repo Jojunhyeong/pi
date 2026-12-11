@@ -7,7 +7,7 @@
     "title": "IQ 163이 154로? 장관 후보자 사과·여당 전 대표 '무능' 직격 정리",
     "videoId": "_PN8Yut23xQ",
     "views": 5,
-    "viewsAge": 3,
+    "viewsAge": 4,
     "topics": [
       "한준호 행안부 장관 후보자 학력 누락·IQ 154 정정",
       "정청래 전 대표 \"민주당 무능\" 회견·김민석 반응",
@@ -25,7 +25,7 @@
     "title": "IQ 163이 154로? 행안부 장관 후보자 학력 누락 사과 정리",
     "videoId": "y14RCKMyB74",
     "views": 1255,
-    "viewsAge": 3,
+    "viewsAge": 4,
     "topics": [
       "한준호 행안부 장관 후보자 학력 누락·IQ 154 정정"
     ]
@@ -38,7 +38,7 @@
     "title": "여당 전 대표가 자기 당에 '무' 자 7번? 정청래 회견 정리",
     "videoId": "lLxim1zo6dI",
     "views": 716,
-    "viewsAge": 3,
+    "viewsAge": 4,
     "topics": [
       "정청래 전 대표 \"민주당 무능\" 회견·김민석 반응"
     ]
@@ -56,7 +56,7 @@
       "국민의힘 대출 총량규제 법제화"
     ],
     "views": 1,
-    "viewsAge": 4
+    "viewsAge": 5
   },
   {
     "date": "2026-12-07",
@@ -69,7 +69,7 @@
       "국민의힘 대출 총량규제 법제화"
     ],
     "views": 153,
-    "viewsAge": 4
+    "viewsAge": 5
   },
   {
     "date": "2026-12-08",
@@ -84,7 +84,7 @@
     ],
     "videoId": "g3eIKUhp-P4",
     "views": 4,
-    "viewsAge": 3
+    "viewsAge": 4
   },
   {
     "date": "2026-12-08",
@@ -97,7 +97,7 @@
     ],
     "videoId": "PU9E5A7tWlk",
     "views": 867,
-    "viewsAge": 3
+    "viewsAge": 4
   },
   {
     "date": "2026-12-09",
@@ -113,7 +113,7 @@
     ],
     "videoId": "w-gMyAhkNcQ",
     "views": 7,
-    "viewsAge": 2
+    "viewsAge": 3
   },
   {
     "date": "2026-12-09",
@@ -126,7 +126,7 @@
     ],
     "videoId": "AstyY2J1A8k",
     "views": 1145,
-    "viewsAge": 2
+    "viewsAge": 3
   },
   {
     "date": "2026-12-09",
@@ -138,8 +138,8 @@
       "이 대통령 X 부동산 보도 비판 '재밌다' 글"
     ],
     "videoId": "-B4NUD64HOg",
-    "views": 612,
-    "viewsAge": 2
+    "views": 696,
+    "viewsAge": 3
   },
   {
     "date": "2026-12-09",
@@ -230,7 +230,9 @@
       "이 대통령 '집값 급격한 변동 유의' 발언",
       "이 대통령 새벽 X '목소리만 요란' 글"
     ],
-    "videoId": "BY_DT-uG-co"
+    "videoId": "BY_DT-uG-co",
+    "views": 0,
+    "viewsAge": 1
   },
   {
     "date": "2026-12-11",
@@ -241,7 +243,9 @@
     "topics": [
       "한준호 후보자 '김병기 보도 무마 청탁' 의혹(최승호 PD 주장)"
     ],
-    "videoId": "k6D7LW6us9c"
+    "videoId": "k6D7LW6us9c",
+    "views": 839,
+    "viewsAge": 1
   },
   {
     "date": "2026-12-11",
@@ -252,7 +256,9 @@
     "topics": [
       "조희대 대법원장 탄핵소추안 가결·직무정지"
     ],
-    "videoId": "bbcPjfuXiYs"
+    "videoId": "bbcPjfuXiYs",
+    "views": 207,
+    "viewsAge": 1
   },
   {
     "date": "2026-12-11",
@@ -264,7 +270,8 @@
       "한국갤럽 대통령 직무 긍정률 35% 취임 후 최저",
       "한준호 행안부 장관 후보자 '골수 기증' 정정·청문회 중 청와대 문자·혁신당 사퇴 요구",
       "코스피 급락 매도 사이드카·이 대통령 '가슴이 콱 막힌다' 대담"
-    ]
+    ],
+    "videoId": "mJaiHjFdvwI"
   },
   {
     "date": "2026-12-11",
@@ -274,6 +281,7 @@
     "title": "6개월 만에 22%p 뚝? 대통령 지지율 35% 취임 후 최저…서울 26%·70세 이상 17%p 빠졌다",
     "topics": [
       "한국갤럽 대통령 직무 긍정률 35% 취임 후 최저"
-    ]
+    ],
+    "videoId": "gRoh4iFRF8A"
   }
 ]
