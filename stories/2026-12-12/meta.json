@@ -142,7 +142,10 @@
     },
     "program": "news",
     "publish": "08:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 519.56,
+    "rendered": "2026-12-11T13:05:43.012Z",
+    "videoId": "jeEIwuUwRY4"
   },
   "news-clip1": {
     "title": "청문회서 '모르겠다' 27번? 사과는 53번…청와대는 \"언급할 단계가 아니다\"",
@@ -189,7 +192,10 @@
     },
     "program": "news",
     "publish": "08:30",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 57.49000000000001,
+    "rendered": "2026-12-11T13:05:57.605Z",
+    "videoId": "Yh90YxULTdE"
   },
   "news-clip2": {
     "title": "여당 대표가 \"사실관계를 왜곡해서는 안 된다\"…상대는 야당 아닌 같은 당? 청해부대 집안 공방",
@@ -242,7 +248,10 @@
     },
     "program": "news",
     "publish": "12:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 58.89,
+    "rendered": "2026-12-11T13:06:06.488Z",
+    "videoId": "xKxxVOO9hwg"
   },
   "usage": {
     "news": {
