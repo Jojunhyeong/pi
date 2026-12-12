@@ -100,6 +100,21 @@ const Card: React.FC<{ text: string; color: string; s: number; age: number }> = 
   </div>
 )
 
+// 채널 시그니처: 「내로남불 지수」 도장. 움직이면 크롬 합성 버그가 나므로 기울기만 주고 고정(나타날 때 쿵 소리는 sfx thud)
+const Stamp: React.FC<{ score: number; what?: string; s: number }> = ({ score, what, s }) => {
+  const n = Math.max(1, Math.min(5, Math.round(score)))
+  const red = '#d62828'
+  return (
+    <div style={{ position: 'absolute', top: '30%', left: 0, right: 0, display: 'flex', justifyContent: 'center', fontFamily: FONT }}>
+      <div style={{ transform: 'rotate(-9deg)', border: `${12 * s}px solid ${red}`, borderRadius: 28 * s, padding: `${18 * s}px ${44 * s}px`, background: 'rgba(255,250,235,0.93)', textAlign: 'center', boxShadow: '0 12px 40px rgba(0,0,0,.4)' }}>
+        <div style={{ color: red, fontWeight: 900, fontSize: 54 * s, letterSpacing: 4 * s }}>내로남불 지수</div>
+        <div style={{ color: red, fontWeight: 900, fontSize: 104 * s, lineHeight: 1.1, letterSpacing: 6 * s }}>{'★'.repeat(n)}<span style={{ opacity: 0.22 }}>{'★'.repeat(5 - n)}</span></div>
+        {what ? <div style={{ color: '#222', fontWeight: 800, fontSize: 38 * s, marginTop: 6 * s, wordBreak: 'keep-all' }}>{what}</div> : null}
+      </div>
+    </div>
+  )
+}
+
 // 왼쪽 위 프로그램 이름표 + 오른쪽 위 AI 표시
 const Bug: React.FC<{ name?: string; color: string; s: number }> = ({ name, color, s }) => (
   <div style={{ position: 'absolute', top: 36 * s, left: 40 * s, right: 40 * s, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', fontFamily: FONT }}>
@@ -152,7 +167,8 @@ export const StoryVideo: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
       </ThreeCanvas>
       {timeline.top && !timeline.clean ? <TopText text={timeline.top} s={s} /> : null}
       {!timeline.clean && timeline.show ? <Bug name={timeline.show.name} color={color} s={s} /> : null}
-      {!timeline.clean && shot.card ? <Card text={shot.card} color={color} s={s} age={Math.round(lt * fps)} /> : null}
+      {!timeline.clean && shot.stamp ? <Stamp score={shot.stamp.score} what={shot.stamp.what} s={s} /> : null}
+      {!timeline.clean && shot.card && !shot.stamp ? <Card text={shot.card} color={color} s={s} age={Math.round(lt * fps)} /> : null}
       {!timeline.clean && hl ? <Headline text={hl.text} color={color} s={s} age={Math.round((t - hl.from) * fps)} /> : null}
       {chunk && !timeline.clean && !bar ? <Caption key={chunk.start} text={chunk.text} s={s} age={Math.round((lt - chunk.start) * fps)} /> : null}
       {chunk && !timeline.clean && bar ? <BarCaption text={chunk.text} name={speakerName} s={s} lift={!!hl} /> : null}

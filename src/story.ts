@@ -63,6 +63,7 @@ export interface Shot {
   punch?: boolean // 반전: 컷 처음에 카메라가 확 다가가며 흔들린다
   headline?: string // 뉴스 하단 자막 띠(이 컷부터 바뀔 때까지 이어진다)
   card?: string // 화면 가운데 큰 글씨 카드(인용문·숫자). 이 컷 동안만
+  stamp?: { score: number; what?: string } // 채널 시그니처 「내로남불 지수」 도장(★1~5). 이 컷 동안만
 }
 
 export interface Story {

@@ -106,6 +106,7 @@ export function validate(story, mode) {
     }
     if (ko && !s.speaker) errs.push(`${at}.speaker 가 없음(대화 모드는 컷마다 말하는 배우를 정함)`)
     if (s.headline !== undefined && !(typeof s.headline === 'string' && s.headline.length <= 34)) errs.push(`${at}.headline 은 34자 이하(빈 문자열이면 띠를 내림)`)
+    if (s.stamp !== undefined && !(s.stamp && Number.isInteger(s.stamp.score) && s.stamp.score >= 1 && s.stamp.score <= 5 && (s.stamp.what === undefined || (typeof s.stamp.what === 'string' && s.stamp.what.length <= 20)))) errs.push(`${at}.stamp 는 { score: 1~5 정수, what: 20자 이하(선택) }`)
     if (s.card !== undefined && !(typeof s.card === 'string' && s.card.trim() && s.card.length <= 60)) errs.push(`${at}.card 는 60자 이하`)
     if (!SETS.includes(s.set)) errs.push(`${at}.set 은 ${SETS.join('|')}`)
     if (s.time !== undefined && !['day', 'evening', 'night'].includes(s.time)) errs.push(`${at}.time 은 day|evening|night`)
