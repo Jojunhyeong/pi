@@ -1,0 +1,25 @@
+{
+ "title": "스쿨존 4번에 \"난폭 운전\"이라더니 본인 명의 차는 8번? 문체부 장관 후보자 청문회서 \"송구하다\"",
+ "mode": "dialogue",
+ "look": "studio",
+ "captions": "big",
+ "show": { "name": "애국 시사극장", "color": "#c8102e" },
+ "cast": {
+  "bongpal": { "name": "봉팔", "skin": "#eab48b", "noseC": "#de9576", "lip": "#a85a4c", "shirt": "#1f5f5b", "pants": "#1d2a2a", "tie": "#e2412b", "hair": "#14100d", "hairStyle": "slick", "headW": 0.96, "nose": 0.13, "browT": 0.05, "glasses": "#1b1814", "age": "adult", "voice": "Orus" },
+  "mina": { "name": "미나", "skin": "#f3c9a5", "noseC": "#eaa98a", "lip": "#c4505a", "shirt": "#9e2a3a", "pants": "#2b2b33", "hair": "#3a2418", "hairStyle": "long", "headW": 0.92, "nose": 0.12, "browT": 0.045, "build": "slim", "age": "adult", "voice": "Kore" },
+  "gangcheol": { "name": "강철", "skin": "#e2ad84", "noseC": "#d98f6e", "lip": "#9e5446", "shirt": "#383d45", "pants": "#25282d", "tie": "#c92a2a", "hair": "#2a2522", "hairStyle": "short", "headW": 1.1, "nose": 0.18, "browT": 0.08, "build": "stout", "age": "adult", "voice": "Algenib" },
+  "sunduk": { "name": "순덕 할머니", "skin": "#efc29c", "noseC": "#e4a587", "lip": "#b56a5c", "shirt": "#8e3a9e", "pants": "#4a3b33", "outfit": "cardigan", "hair": "#d4d2cf", "hairStyle": "perm", "headW": 1.0, "nose": 0.15, "browT": 0.045, "age": "elder", "voice": "Gacrux" }
+ },
+ "shots": [
+  {"say":"스쿨존 4번 위반을 '난폭 운전'이라던 사람, 본인은 몇 번이었을까요?","speaker":"mina","set":"newsdesk","cam":"face:mina","card":"남 4번 = \"난폭 운전\" / 본인은 몇 번?","music":"tense","sfx":"thud","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":20},{"id":"mina","at":[1.6,0.6],"face":0,"talk":true,"pose":"shock","mood":"shock"}]},
+  {"say":"강유정 문체부 장관 후보자가 2024년, 박장범 KBS 사장 후보자의 스쿨존 위반 4번을 두고 한 말입니다.","speaker":"bongpal","set":"newsdesk","cam":"close:bongpal","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":0,"talk":true},{"id":"mina","at":[1.6,0.6],"face":-20}]},
+  {"say":"'스쿨존에서 난폭 운전을 일삼았다.' '송곳 검증으로 반드시 사장 선임을 막아내겠다.'","speaker":"mina","set":"newsdesk","cam":"close:mina","card":"2024년 강유정 \"스쿨존에서 난폭 운전을 일삼았다\"","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":20},{"id":"mina","at":[1.6,0.6],"face":0,"talk":true,"hold":"note"}]},
+  {"say":"그런데 본인 명의 차량은 스쿨존에서만 8건 적발됐습니다.","speaker":"bongpal","set":"newsdesk","cam":"close:bongpal","card":"본인 명의 차량 스쿨존 위반 8건 (김석기 의원실·경찰청 자료)","sfx":"ding","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":0,"talk":true,"pose":"shock","mood":"shock"},{"id":"mina","at":[1.6,0.6],"face":-20}]},
+  {"say":"후보자는 청문회에서 '법규를 위반한 부분에 대해서는 송구하다'고 했습니다.","speaker":"mina","set":"newsdesk","cam":"mid","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":20},{"id":"mina","at":[1.6,0.6],"face":0,"talk":true}]},
+  {"say":"아니, 이게 말이 됩니까! 남이 4번이면 난폭 운전이고, 내가 8번이면 송구합니까!","speaker":"gangcheol","set":"street","cam":"face:gangcheol","sfx":"boing","punch":true,"actors":[{"id":"gangcheol","at":[0,1.0],"face":0,"talk":true,"pose":"angry","mood":"angry"}]},
+  {"say":"남은 후원금 1억 5천여만 원을 보좌진 9명에게 준 일도 고발돼, 혐의 수사 중입니다.","speaker":"mina","set":"newsdesk","cam":"close:mina","card":"후원금 1억 5113만여 원 → 보좌진 9명 (정치자금법 위반 혐의 고발)","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":20},{"id":"mina","at":[1.6,0.6],"face":0,"talk":true}]},
+  {"say":"남의 일엔 송곳 검증, 내 일엔 송구. 받침 하나 차이로 이렇게 달라집니다.","speaker":"bongpal","set":"newsdesk","cam":"face:bongpal","sfx":"fail","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":0,"talk":true},{"id":"mina","at":[1.6,0.6],"face":-20,"pose":"laugh"}]},
+  {"say":"이건 내로남불 지수 별 넷이여! 사과는 했으니께 하나 깎았어.","speaker":"sunduk","set":"newsdesk","cam":"face:sunduk","stamp":{"score":4,"what":"남 4번 난폭, 내 8번 송구"},"sfx":"thud","actors":[{"id":"sunduk","at":[0,0.6],"face":0,"talk":true,"pose":"angry","mood":"angry"}]},
+  {"say":"매일 아침 8시 애국 시사극장, 구독하고 받아 보세요!","speaker":"mina","set":"newsdesk","cam":"mid","actors":[{"id":"bongpal","at":[-1.6,0.6],"face":0,"pose":"wave"},{"id":"mina","at":[1.6,0.6],"face":0,"talk":true,"pose":"wave"}]}
+ ]
+}
