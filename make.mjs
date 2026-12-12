@@ -18,6 +18,10 @@ import { MUSIC, VOICES, VOICE_NAMES } from './validate.mjs'
 const ROOT = dirname(fileURLToPath(import.meta.url))
 const FPS = 30
 const GAP = 0.25 // 컷 사이 숨 고르는 시간(초)
+// 쇼츠(captions big)는 텐션을 위해 조금 빠르게, 컷 사이 쉼도 짧게
+const isShort = (story) => story.captions === 'big'
+const SHORT_RATE = Number(process.env.SHORT_RATE ?? 1.12)
+const gapOf = (story) => (isShort(story) ? 0.12 : GAP)
 
 // 나레이션을 화면 자막 덩어리로. 한국어: 두세 어절·8자 안팎 / 영어: 2~3단어·14자 안팎
 // bar(뉴스·토크쇼 아래 띠 자막)는 한 번에 더 길게: 한국어 22자·6어절 안팎
@@ -98,7 +102,7 @@ function speakerOf(shot) {
 // 한 컷의 음성: 따옴표가 있고 말하는 캐릭터가 있으면 조각마다 다른 목소리로 만들어 이어 붙인다
 async function shotVoice(shot, story, ttsDir) {
   const narrator = story.voice?.google
-  const rate = story.voice?.rate ?? 1
+  const rate = story.voice?.rate ?? (isShort(story) ? SHORT_RATE : 1)
   const who = speakerOf(shot)
   // 대화 모드: 나레이터 없이 말하는 배우가 대사 전체를 자기 목소리로
   if (story.mode === 'dialogue' && who) {
@@ -163,9 +167,9 @@ export async function buildTimeline(story, log = console.log) {
   const shots = []
   for (const shot of story.shots) {
     const { file, seconds, chunks, speaker, talkSpans } = await shotVoice(shot, story, ttsDir)
-    chunks[chunks.length - 1].end = seconds + GAP // 마지막 덩어리는 다음 컷 직전까지 남긴다
-    shots.push({ ...shot, start: at, dur: seconds + GAP, audio: `tts/${file}`, chunks, ...(speaker ? { speaker, talkSpans } : {}) })
-    at += seconds + GAP
+    chunks[chunks.length - 1].end = seconds + gapOf(story) // 마지막 덩어리는 다음 컷 직전까지 남긴다
+    shots.push({ ...shot, start: at, dur: seconds + gapOf(story), audio: `tts/${file}`, chunks, ...(speaker ? { speaker, talkSpans } : {}) })
+    at += seconds + gapOf(story)
   }
   // 배경음악 구간: 컷의 music 이 바뀔 때까지 이어진다(처음 값이 없으면 story.music, 그것도 없으면 happy)
   const music = []
