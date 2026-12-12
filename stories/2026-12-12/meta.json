@@ -356,7 +356,10 @@
     },
     "program": "talk",
     "publish": "20:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 817.0099999999998,
+    "rendered": "2026-12-12T05:15:46.263Z",
+    "videoId": "tOFcKc2nCGk"
   },
   "talk-clip1": {
     "title": "탈당하라는 사람을 \"출당시켜야\"? 문재인 탈당 요구 집회 예고에 친명·친문·친청 \"당장 멈춰\"",
@@ -403,6 +406,9 @@
     },
     "program": "talk",
     "publish": "22:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 47.97533,
+    "rendered": "2026-12-12T05:16:07.320Z",
+    "videoId": "_NOhHEr57ik"
   }
 }
