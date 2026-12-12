@@ -107,7 +107,10 @@
     },
     "program": "news",
     "publish": "08:00",
-    "comp": "long"
+    "comp": "long",
+    "seconds": 543.75,
+    "rendered": "2026-12-12T13:13:06.569Z",
+    "videoId": "3gmcWPFYrOk"
   },
   "news-clip1": {
     "title": "스쿨존 4번에 \"난폭 운전\"이라더니 본인 명의 차는 8번? 문체부 장관 후보자 청문회서 \"송구하다\"",
@@ -160,7 +163,10 @@
     },
     "program": "news",
     "publish": "08:30",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 53.07833,
+    "rendered": "2026-12-12T13:13:22.054Z",
+    "videoId": "9qSbQj0JZVc"
   },
   "news-clip2": {
     "title": "\"무겁게 새기겠다\" 다음 문장이 \"허나\"? 대학가 탄핵 반대 시국선언에 민주당 답변",
@@ -207,7 +213,10 @@
     },
     "program": "news",
     "publish": "12:00",
-    "comp": "short"
+    "comp": "short",
+    "seconds": 53.45633000000001,
+    "rendered": "2026-12-12T13:13:28.770Z",
+    "videoId": "yXvR6G2DhNs"
   },
   "usage": {
     "news": {
